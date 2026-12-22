@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Castoro:ital@0;1&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Castoro:ital@0;1&family=JetBrains+Mono&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.1/css/bulma.min.css">
@@ -343,14 +343,48 @@
         }
 
         /* BibTeX */
+        .bibtex-box {
+            position: relative;
+        }
+
+        .copy-bibtex {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.6rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-family: 'Google Sans', 'Noto Sans', sans-serif;
+            font-size: 0.85rem;
+            color: #4A4A4A;
+            background: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 9999px;
+            padding: 0.25rem 0.8rem;
+            cursor: pointer;
+        }
+
+        .copy-bibtex span {
+            font-family: 'Google Sans', 'Noto Sans', sans-serif !important;
+        }
+
+        .copy-bibtex:hover {
+            border-color: #C41230;
+            color: #C41230;
+        }
+
         #bibtex pre {
-            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace !important;
+            font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace !important;
             font-size: 0.8em;
             text-align: left;
             background: #f5f5f5;
             border-radius: 10px;
             padding: 1.25rem 1.5rem;
             overflow-x: auto;
+        }
+
+        #bibtex pre code {
+            font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace !important;
         }
     </style>
 
@@ -916,12 +950,17 @@
             <div class="columns is-centered has-text-centered">
                 <div class="column">
                     <h2 class="title is-3">BibTeX</h2>
-                    <pre><code>@article{zeng2026dice,
+                    <div class="bibtex-box">
+                        <button type="button" class="copy-bibtex" aria-label="Copy BibTeX">
+                            <span class="icon is-small"><i class="far fa-copy"></i></span><span class="copy-label">Copy</span>
+                        </button>
+                        <pre><code id="bibtex-code">@article{zeng2026dice,
   title   = {Speculative Decoding Is Less Speculative Than You Think},
   author  = {Zeng, Guanning and Zanette, Andrea},
   journal = {arXiv preprint arXiv:2611.27891},
   year    = {2026}
 }</code></pre>
+                    </div>
                 </div>
             </div>
         </div>
@@ -954,6 +993,31 @@
             </div>
         </div>
     </footer>
+    <script>
+        (function () {
+            var btn = document.querySelector('.copy-bibtex');
+            if (!btn) return;
+            var label = btn.querySelector('.copy-label');
+            btn.addEventListener('click', function () {
+                var text = document.getElementById('bibtex-code').textContent;
+                var done = function () {
+                    label.textContent = 'Copied';
+                    setTimeout(function () { label.textContent = 'Copy'; }, 1500);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done);
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    done();
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>
