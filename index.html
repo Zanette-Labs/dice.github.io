@@ -104,19 +104,6 @@
             color: #4A4A4A;
         }
 
-        /* the code link until the repository is public */
-        .code-soon,
-        .code-soon:hover {
-            color: #4A4A4A !important;
-            text-decoration: none !important;
-            cursor: default;
-            pointer-events: none;
-        }
-
-        .code-soon .soon {
-            color: #9a9a9a;
-        }
-
         /* Teaser video */
         #teaser-wrapper video {
             display: block;
@@ -132,21 +119,69 @@
             margin: 0 auto;
         }
 
-        /* Method: each column ends with its two equations, on one line height across the columns */
-        .method-col {
+        /* Method: two columns (heading, text, card), the cards on one row and of one height */
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 1.5rem;
+        }
+
+        .method-grid > h2.title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .method-grid > .content {
+            margin-bottom: 1.25rem;
+        }
+
+        .math-box {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-top: 3px solid #C41230;
+            border-radius: 6px;
+            padding: 1.1rem 1.5rem 0.6rem;
             display: flex;
             flex-direction: column;
         }
 
-        .method-eq {
-            margin-top: auto;
-            padding-top: 6px;
+        .math-box h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1f2937;
+            text-align: center;
+            margin: 0 0 0.3rem;
+        }
+
+        .math-box .math-eq {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow-x: auto;
             overflow-y: hidden;
         }
 
-        .method-eq .katex {
+        .math-box .katex {
             font-size: 1.1em;
+        }
+
+        /* Takeaway */
+        .insight-box {
+            background: #fafafa;
+            border: 1px solid #e5e7eb;
+            border-left: 4px solid #C41230;
+            border-radius: 4px;
+            padding: 1.1rem 1.6rem;
+            margin: 1.25rem 0;
+        }
+
+        .insight-box p {
+            margin: 0 !important;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #C41230;
+            text-align: left;
         }
 
         /* Results table styling */
@@ -279,8 +314,31 @@
                 display: inline;
             }
 
-            .method-eq .katex {
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .method-grid .m-a1 { order: 1; }
+            .method-grid .m-a2 { order: 2; }
+            .method-grid .m-a3 { order: 3; margin-bottom: 2.5rem; }
+            .method-grid .m-b1 { order: 4; }
+            .method-grid .m-b2 { order: 5; }
+            .method-grid .m-b3 { order: 6; }
+
+            .math-box {
+                padding: 0.9rem 0.8rem 0.4rem;
+            }
+
+            .math-box .katex {
                 font-size: 0.95em;
+            }
+
+            .insight-box {
+                padding: 0.9rem 1.1rem;
+            }
+
+            .insight-box p {
+                font-size: 1rem;
             }
 
             /* wide figures scroll sideways instead of shrinking */
@@ -339,12 +397,13 @@
                                 </span>
                                 <span>arXiv</span>
                             </a>
-                            <span class="button is-medium is-ghost publication-links is-rounded code-soon">
+                            <a class="external-link button is-medium is-ghost publication-links is-rounded"
+                                href="https://github.com/Zanette-Labs/DICE" target="_blank">
                                 <span class="icon is-small">
                                     <i class="fab fa-github"></i>
                                 </span>
-                                <span>code <span class="soon">coming soon</span></span>
-                            </span>
+                                <span>code</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -403,7 +462,7 @@
             <div class="columns is-centered has-text-centered">
                 <div class="column">
                     <h2 class="title is-3">
-                        What Is Known Before Drafting
+                        What is speculative decoding really speculating?
                     </h2>
                     <div class="content has-text-justified">
                         <p class="equation-text">
@@ -415,8 +474,11 @@
                             \]
                         </p>
                         <p class="equation-text">
-                            where \(q\) and \(p\) are the draft and target distributions and \(u\) is drawn uniformly from \([0,1]\). The two quantities that decide this test become available at different times. The target probability \(p(x)\) is <strong>unknown until the target model runs</strong>. The draw \(u\) depends on neither model and is <strong>known before drafting</strong>, as soon as it is sampled.
+                            where \(q\) and \(p\) are the draft and target distributions and \(u\) is drawn uniformly from \([0,1]\). The two quantities that decide this test become available at different times.
                         </p>
+                        <div class="insight-box">
+                            <p>Takeaway: Only the target's prediction \(p(x)\) has to be guessed. The random draw \(u\) is known before drafting.</p>
+                        </div>
                         <p class="equation-text">
                             Existing methods choose what to draft from \(q\) alone, as if \(u\) were unknown too. A small \(u\) means that almost any proposal will be accepted, so it pays to draft further ahead. A large \(u\) means that a rejection is likely, so it pays to prepare alternatives. The Gumbel draws that select the target's own tokens can be used in the same way.
                         </p>
@@ -448,23 +510,33 @@
 
     <div style="padding: 10px;"></div>
 
-    <!-- Two instantiations, each with its equations -->
+    <!-- Two instantiations: heading, text and a card with the two equations for each -->
     <section class="section-tight">
         <div class="container is-max-widescreen">
-            <div class="columns is-centered">
-                <div class="column method-col">
-                    <h2 class="title is-3 has-text-centered">
-                        Draft-Tree Construction
-                    </h2>
-                    <div class="content has-text-justified">
-                        <p class="equation-text">
-                            A draft tree holds several candidate continuations that the target verifies in one forward pass. At each node \(x\), the target selects the token that maximizes its logit plus a Gumbel draw \(g\). DICE adds the same draw to the draft logits \(d_x\) to estimate this choice, and multiplies the estimates along each path to score every node.
-                        </p>
-                        <p class="equation-text">
-                            These scores decide which children to propose, which nodes to expand, and which \(N\) nodes to verify. The two scales \(\alpha\) and \(\sigma\) are calibrated once for each target&ndash;drafter pair.
-                        </p>
-                    </div>
-                    <div class="method-eq">
+            <div class="method-grid">
+                <h2 class="title is-3 m-a1">Draft-Tree Construction</h2>
+                <h2 class="title is-3 m-b1">Asynchronous Prefetching</h2>
+
+                <div class="content has-text-justified m-a2">
+                    <p class="equation-text">
+                        A draft tree holds several candidate continuations that the target verifies in one forward pass. At each node \(x\), the target selects the token that maximizes its logit plus a Gumbel draw \(g\). DICE adds the same draw to the draft logits \(d_x\) to estimate this choice, and multiplies the estimates along each path to score every node.
+                    </p>
+                    <p class="equation-text">
+                        These scores decide which children to propose, which nodes to expand, and which \(N\) nodes to verify. The two scales \(\alpha\) and \(\sigma\) are calibrated once for each target&ndash;drafter pair.
+                    </p>
+                </div>
+                <div class="content has-text-justified m-b2">
+                    <p class="equation-text">
+                        Asynchronous prefetching prepares next-round drafts while the target is still verifying the current round. Each possible outcome, an accepted length \(k\) followed by a next token \(v\), needs its own draft, and the cache holds only a few.
+                    </p>
+                    <p class="equation-text">
+                        The draws \(u_i\) decide where verification stops and the draw \(g_{k+1}\) decides which token follows. DICE uses both to estimate the probability of each outcome and prepares drafts for the most likely ones.
+                    </p>
+                </div>
+
+                <div class="math-box m-a3">
+                    <h4>Node Score</h4>
+                    <div class="math-eq">
                         \[
                         \begin{aligned}
                         \widehat r_x(v)&=\operatorname{softmax}_v\!\left(\frac{\alpha\,d_x+T\,g_{|x|+1}}{\sigma}\right)\\[10pt]
@@ -473,19 +545,9 @@
                         \]
                     </div>
                 </div>
-                <div class="column method-col">
-                    <h2 class="title is-3 has-text-centered">
-                        Asynchronous Prefetching
-                    </h2>
-                    <div class="content has-text-justified">
-                        <p class="equation-text">
-                            Asynchronous prefetching prepares next-round drafts while the target is still verifying the current round. Each possible outcome, an accepted length \(k\) followed by a next token \(v\), needs its own draft, and the cache holds only a few.
-                        </p>
-                        <p class="equation-text">
-                            The draws \(u_i\) decide where verification stops and the draw \(g_{k+1}\) decides which token follows. DICE uses both to estimate the probability of each outcome and prepares drafts for the most likely ones.
-                        </p>
-                    </div>
-                    <div class="method-eq">
+                <div class="math-box m-b3">
+                    <h4>Outcome Estimate</h4>
+                    <div class="math-eq">
                         \[
                         \begin{aligned}
                         \widehat\eta_i&=\Pr_{\rho\sim f_{q_i(x_i)}}\!\big(\rho\ge u_i\big)\\[10pt]
@@ -752,24 +814,6 @@
             </p>
         </div>
 
-        <div style="padding: 10px;"></div>
-
-        <div class="container is-max-widescreen">
-            <div class="columns is-centered has-text-centered">
-                <div class="column">
-                    <div class="content has-text-justified">
-                        <p class="equation-text">
-                            <strong>Main findings:</strong>
-                        </p>
-                        <ul>
-                            <li><strong>Draft trees.</strong> DICE is faster for all 16 target&ndash;drafter pairs and every backend, by 4.3&ndash;16.4% on Spec-Bench and 5.6&ndash;24.3% on SPEED-Bench, and it accepts 13.2% more tokens per target forward pass on average. For example, Qwen3.8-27B with an EAGLE-4 drafter in SGLang rises from 413 to 451 tokens per second on Spec-Bench.</li>
-                            <li><strong>Prefetching.</strong> On four pairs with SSD, DICE raises the cache hit rate from 45.6&ndash;67.6% to 69.8&ndash;80.7%, which gives 4.0&ndash;13.7% higher throughput.</li>
-                            <li><strong>Same drafters, same outputs.</strong> Every result uses the released draft weights, and the target sampling distribution is unchanged.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
     </section>
 
     <div style="padding: 20px;"></div>
@@ -848,7 +892,13 @@
                     </h2>
                     <div class="content has-text-justified">
                         <p class="equation-text">
-                            The idea of DICE is not limited to draft-tree construction and asynchronous prefetching. Whenever a speculative decoding system has a sequential dependency on the outcome of sampling, knowing the draws in advance can in principle improve its efficiency. We extend DICE to parallel draft trees and to Jacobi drafting with prefetching. In each case, without retraining the released drafter, DICE improves end-to-end throughput, by up to 9% for parallel draft trees and up to 33% for Jacobi drafting.
+                            The idea of DICE is not limited to draft-tree construction and asynchronous prefetching.
+                        </p>
+                        <div class="insight-box">
+                            <p>Takeaway: Whenever a speculative decoding system has a sequential dependency on the outcome of sampling, knowing the draws in advance can in principle improve its efficiency.</p>
+                        </div>
+                        <p class="equation-text">
+                            We extend DICE to parallel draft trees and to Jacobi drafting with prefetching. In each case, without retraining the released drafter, DICE improves end-to-end throughput, by up to 9% for parallel draft trees and up to 33% for Jacobi drafting.
                         </p>
                         <ul>
                             <li><strong>Parallel draft trees.</strong> DARTree and DominoTree draft a block of tokens in one pass of a block drafter and build a tree from the per-position distributions. DICE adds the known draws to these per-position scores before the tree is built, which leaves the drafter and its kernels untouched. On Qwen3-4B and Qwen3-8B, DICE raises throughput by 3.7&ndash;7.3% for DARTree and by 5.0&ndash;9.4% for DominoTree over the released systems.</li>
@@ -898,6 +948,10 @@
             <div class="content has-text-centered">
                 <a class="icon-link" href="https://arxiv.org/abs/2611.27891" target="_blank">
                     <i class="ai ai-arxiv"></i>
+                </a>
+                &nbsp;
+                <a class="icon-link" href="https://github.com/Zanette-Labs/DICE" target="_blank">
+                    <i class="fab fa-github"></i>
                 </a>
             </div>
             <div class="columns is-centered">
