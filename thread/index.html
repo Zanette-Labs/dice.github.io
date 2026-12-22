@@ -131,27 +131,26 @@ It also grows with randomness. DICE matches the baseline at T=0 and pulls furthe
 Code: <a href="https://github.com/Zanette-Labs/DICE" target="_blank" rel="noopener">https://github.com/Zanette-Labs/DICE</a>
 Blog post: <a href="https://zanette-labs.github.io/dice.github.io/" target="_blank" rel="noopener">https://zanette-labs.github.io/dice.github.io/</a>
 
-Joint work with Andrea Zanette (<span class="handle">@Zanette_ai</span>) at CMU.</div>
+This was a really fun project with my amazing advisor Andrea Zanette (<span class="handle">@Zanette_ai</span>) at CMU. Questions and feedback are very welcome!</div>
                 
-                <div class="meta"><span class="count">149 / 280</span><button type="button" data-i="5">Copy</button></div>
+                <div class="meta"><span class="count">228 / 280</span><button type="button" data-i="5">Copy</button></div>
             </div>
         </article>
         <article class="tweet">
             <div class="num">7/7</div>
             <div class="body">
-                <div class="text" id="t7">Concurrent, independent work explores closely related ideas: Gumbo, Pando and Zero Entropy Speculative Decoding. Great to see this direction growing.
+                <div class="text" id="t7">Concurrent, independent work explores closely related ideas: Gumbo and Zero Entropy Speculative Decoding. Great to see this direction growing.
 
 <a href="https://openreview.net/forum?id=jLWQiUQcDp" target="_blank" rel="noopener">https://openreview.net/forum?id=jLWQiUQcDp</a>
-<a href="https://arxiv.org/abs/2611.32269" target="_blank" rel="noopener">https://arxiv.org/abs/2611.32269</a>
 <a href="https://arxiv.org/abs/2612.25280" target="_blank" rel="noopener">https://arxiv.org/abs/2612.25280</a></div>
                 
-                <div class="meta"><span class="count">222 / 280</span><button type="button" data-i="6">Copy</button></div>
+                <div class="meta"><span class="count">191 / 280</span><button type="button" data-i="6">Copy</button></div>
             </div>
         </article>
     </main>
 
     <script>
-        const T = ["Speculative decoding is less speculative than you think 🎲\n\nWhether a draft token is accepted depends on two things: the target model's prediction and a random draw.\n\nThe prediction needs a forward pass. The draw does not, so it can be sampled before drafting.\n\nMeet DICE 🧵", "Speculative sampling accepts a draft token x when u·q(x) ≤ p(x).\n\np(x) is unknown until the target runs. u is not. It is only a random number.\n\nSmall u: almost any proposal is accepted, so draft further ahead.\nLarge u: a rejection is likely, so prepare alternatives.", "DICE (Draw-Informed Candidate Selection) samples the verification draws first and shares them between the drafter and the verifier.\n\nThe drafter adds the target's Gumbel draws to its own logits, so the draft tree grows toward the tokens this run will actually sample.", "No retraining, and the target's output distribution is unchanged.\n\nDraft trees at T=1: +4.3–24.3% throughput over the original method of OPT-Tree, EAGLE-2/3/4 and MTP drafters, in HF, SGLang and vLLM.\n\nAsync prefetching (SSD): +4.0–13.7%, cache hit rate 46–68% to 70–81%.", "The gain holds under load. From 1 to 64 concurrent requests, DICE is ahead of EAGLE-4, DFlash2, DSpark and LiLiCorr at every concurrency level.\n\nIt also grows with randomness. DICE matches the baseline at T=0 and pulls further ahead as the temperature rises.", "arXiv: https://arxiv.org/abs/2611.27891\nCode: https://github.com/Zanette-Labs/DICE\nBlog post: https://zanette-labs.github.io/dice.github.io/\n\nJoint work with Andrea Zanette (@Zanette_ai) at CMU.", "Concurrent, independent work explores closely related ideas: Gumbo, Pando and Zero Entropy Speculative Decoding. Great to see this direction growing.\n\nhttps://openreview.net/forum?id=jLWQiUQcDp\nhttps://arxiv.org/abs/2611.32269\nhttps://arxiv.org/abs/2612.25280"];
+        const T = ["Speculative decoding is less speculative than you think 🎲\n\nWhether a draft token is accepted depends on two things: the target model's prediction and a random draw.\n\nThe prediction needs a forward pass. The draw does not, so it can be sampled before drafting.\n\nMeet DICE 🧵", "Speculative sampling accepts a draft token x when u·q(x) ≤ p(x).\n\np(x) is unknown until the target runs. u is not. It is only a random number.\n\nSmall u: almost any proposal is accepted, so draft further ahead.\nLarge u: a rejection is likely, so prepare alternatives.", "DICE (Draw-Informed Candidate Selection) samples the verification draws first and shares them between the drafter and the verifier.\n\nThe drafter adds the target's Gumbel draws to its own logits, so the draft tree grows toward the tokens this run will actually sample.", "No retraining, and the target's output distribution is unchanged.\n\nDraft trees at T=1: +4.3–24.3% throughput over the original method of OPT-Tree, EAGLE-2/3/4 and MTP drafters, in HF, SGLang and vLLM.\n\nAsync prefetching (SSD): +4.0–13.7%, cache hit rate 46–68% to 70–81%.", "The gain holds under load. From 1 to 64 concurrent requests, DICE is ahead of EAGLE-4, DFlash2, DSpark and LiLiCorr at every concurrency level.\n\nIt also grows with randomness. DICE matches the baseline at T=0 and pulls further ahead as the temperature rises.", "arXiv: https://arxiv.org/abs/2611.27891\nCode: https://github.com/Zanette-Labs/DICE\nBlog post: https://zanette-labs.github.io/dice.github.io/\n\nThis was a really fun project with my amazing advisor Andrea Zanette (@Zanette_ai) at CMU. Questions and feedback are very welcome!", "Concurrent, independent work explores closely related ideas: Gumbo and Zero Entropy Speculative Decoding. Great to see this direction growing.\n\nhttps://openreview.net/forum?id=jLWQiUQcDp\nhttps://arxiv.org/abs/2612.25280"];
         function copy(text, btn, label) {
             navigator.clipboard.writeText(text).then(() => {
                 btn.textContent = 'Copied'; btn.classList.add('done');
