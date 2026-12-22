@@ -477,7 +477,7 @@
                             where \(q\) and \(p\) are the draft and target distributions and \(u\) is drawn uniformly from \([0,1]\). The two quantities that decide this test become available at different times.
                         </p>
                         <div class="insight-box">
-                            <p>Takeaway: Only the target's prediction \(p(x)\) has to be guessed. The random draw \(u\) is known before drafting.</p>
+                            <p>The randomness of sampling can be drawn before drafting. So why not use the known draws to guide how speculative decoding allocates its computation?</p>
                         </div>
                         <p class="equation-text">
                             Existing methods choose what to draft from \(q\) alone, as if \(u\) were unknown too. A small \(u\) means that almost any proposal will be accepted, so it pays to draft further ahead. A large \(u\) means that a rejection is likely, so it pays to prepare alternatives. The Gumbel draws that select the target's own tokens can be used in the same way.
@@ -895,7 +895,7 @@
                             The idea of DICE is not limited to draft-tree construction and asynchronous prefetching.
                         </p>
                         <div class="insight-box">
-                            <p>Takeaway: Whenever a speculative decoding system has a sequential dependency on the outcome of sampling, knowing the draws in advance can in principle improve its efficiency.</p>
+                            <p>Whenever a speculative decoding system has a sequential dependency on the outcome of sampling, knowing the draws in advance can in principle improve its efficiency.</p>
                         </div>
                         <p class="equation-text">
                             We extend DICE to parallel draft trees and to Jacobi drafting with prefetching. In each case, without retraining the released drafter, DICE improves end-to-end throughput, by up to 9% for parallel draft trees and up to 33% for Jacobi drafting.
