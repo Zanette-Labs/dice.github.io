@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Castoro:ital@0;1&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.1/css/bulma.min.css">
@@ -40,20 +40,27 @@
         onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}, {left: '$', right: '$', display: false}]});"></script>
 
     <style>
-        /* Global font override to Playfair Display */
+        /* Fonts: Google Sans for headings, Noto Sans for text, Castoro for the takeaway boxes */
         body, html {
-            font-family: 'Playfair Display', Georgia, serif !important;
+            font-family: 'Noto Sans', sans-serif !important;
+        }
+
+        p, span, div, a, li, ul, ol, td, th,
+        .content, .has-text-justified, .has-text-centered,
+        footer, .footer {
+            font-family: 'Noto Sans', sans-serif !important;
         }
 
         h1, h2, h3, h4, h5, h6,
-        p, span, div, a, li, ul, ol,
-        .title, .subtitle, .content,
+        .title, .subtitle,
+        .publication-title, .publication-title span, .publication-authors, .publication-authors span, .publication-authors a,
         .author-block, .author-name,
-        .publication-title, .publication-authors,
-        .has-text-justified, .has-text-centered,
-        .button, .external-link,
-        footer, .footer {
-            font-family: 'Playfair Display', Georgia, serif !important;
+        .button, .button span, .external-link {
+            font-family: 'Google Sans', 'Noto Sans', sans-serif !important;
+        }
+
+        .insight-box p {
+            font-family: 'Castoro', Georgia, serif !important;
         }
 
         /* KaTeX keeps its own fonts */
@@ -92,11 +99,12 @@
 
         /* Author link color */
         .author-name {
-            color: #6366f1 !important;
+            color: #C41230 !important;
         }
 
         .author-name:hover {
-            color: #818cf8 !important;
+            color: #C41230 !important;
+            text-decoration: underline;
         }
 
         a.publication-links {
@@ -178,8 +186,8 @@
 
         .insight-box p {
             margin: 0 !important;
-            font-size: 1.1rem;
-            font-weight: 600;
+            font-size: 1.15rem;
+            font-weight: 400;
             color: #C41230;
             text-align: left;
         }
