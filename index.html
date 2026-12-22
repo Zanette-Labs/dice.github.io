@@ -104,6 +104,19 @@
             color: #4A4A4A;
         }
 
+        /* the code link until the repository is public */
+        .code-soon,
+        .code-soon:hover {
+            color: #4A4A4A !important;
+            text-decoration: none !important;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .code-soon .soon {
+            color: #9a9a9a;
+        }
+
         /* Teaser video */
         #teaser-wrapper video {
             display: block;
@@ -119,110 +132,21 @@
             margin: 0 auto;
         }
 
-        /* Method panels styling */
-        .method-panels-container {
-            display: flex;
-            gap: 20px;
-            max-width: 1152px;
-            margin-left: auto;
-            margin-right: auto;
-            align-items: stretch;
-            margin-top: 20px;
-            padding: 0 1.5rem;
-        }
-
-        .method-panel {
-            flex: 1;
-            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
-            border: 2px solid #e5e5e5;
-            border-radius: 8px;
-            padding: 18px 22px;
+        /* Method: each column ends with its two equations, on one line height across the columns */
+        .method-col {
             display: flex;
             flex-direction: column;
         }
 
-        .method-panel.sd {
-            border-color: #a5b4fc;
-            background: linear-gradient(135deg, #fafaff 0%, #f5f5ff 100%);
-        }
-
-        .method-panel.fm {
-            border-color: #f08c3a;
-            background: linear-gradient(135deg, #fff8f3 0%, #fef3e8 100%);
-        }
-
-        .method-title {
-            text-align: center;
-            font-size: 18px;
-            font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 12px;
-            letter-spacing: -0.02em;
-        }
-
-        .method-title.sd { color: #4338ca; }
-        .method-title.fm { color: #c96a1f; }
-
-        .method-box {
-            background: #fff;
-            border: 1px solid #d4d4d4;
-            border-radius: 6px;
-            padding: 16px 18px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        }
-
-        .method-label {
-            font-size: 13px;
-            font-weight: 600;
-            color: #6b7280;
-            text-align: center;
-            margin-bottom: 10px;
-            letter-spacing: 0.02em;
-            line-height: 1.4;
-        }
-
-        .method-formula {
-            text-align: center;
-            margin-bottom: 10px;
+        .method-eq {
+            margin-top: auto;
+            padding-top: 6px;
             overflow-x: auto;
             overflow-y: hidden;
         }
 
-        .method-formula .katex {
+        .method-eq .katex {
             font-size: 1.1em;
-        }
-
-        .method-subtext {
-            text-align: center;
-            font-size: 12px;
-            color: #6b7280;
-            margin-bottom: 12px;
-        }
-
-        .method-insight {
-            text-align: center;
-            font-size: 11px;
-            font-weight: 600;
-            color: #6b7280;
-            background: #f3f4f6;
-            padding: 8px 12px;
-            border-radius: 5px;
-            margin-top: auto;
-            letter-spacing: 0.01em;
-            line-height: 1.4;
-        }
-
-        .method-insight.sd { background: #eef2ff; color: #4338ca; }
-        .method-insight.fm { background: #fef3e8; color: #c96a1f; }
-
-        @media (max-width: 768px) {
-            .method-panels-container {
-                flex-direction: column;
-            }
         }
 
         /* Results table styling */
@@ -355,20 +279,8 @@
                 display: inline;
             }
 
-            .method-panels-container {
-                padding: 0 0.75rem;
-            }
-
-            .method-panel {
-                padding: 14px 12px;
-            }
-
-            .method-box {
-                padding: 14px 10px;
-            }
-
-            .method-formula .katex {
-                font-size: 0.92em;
+            .method-eq .katex {
+                font-size: 0.95em;
             }
 
             /* wide figures scroll sideways instead of shrinking */
@@ -427,13 +339,12 @@
                                 </span>
                                 <span>arXiv</span>
                             </a>
-                            <a class="external-link button is-medium is-ghost publication-links is-rounded"
-                                href="https://github.com/Zanette-Labs/DICE" target="_blank">
+                            <span class="button is-medium is-ghost publication-links is-rounded code-soon">
                                 <span class="icon is-small">
                                     <i class="fab fa-github"></i>
                                 </span>
-                                <span>code</span>
-                            </a>
+                                <span>code <span class="soon">coming soon</span></span>
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -537,11 +448,11 @@
 
     <div style="padding: 10px;"></div>
 
-    <!-- Two instantiations - two column layout -->
+    <!-- Two instantiations, each with its equations -->
     <section class="section-tight">
         <div class="container is-max-widescreen">
             <div class="columns is-centered">
-                <div class="column">
+                <div class="column method-col">
                     <h2 class="title is-3 has-text-centered">
                         Draft-Tree Construction
                     </h2>
@@ -553,8 +464,16 @@
                             These scores decide which children to propose, which nodes to expand, and which \(N\) nodes to verify. The two scales \(\alpha\) and \(\sigma\) are calibrated once for each target&ndash;drafter pair.
                         </p>
                     </div>
+                    <div class="method-eq">
+                        \[
+                        \begin{aligned}
+                        \widehat r_x(v)&=\operatorname{softmax}_v\!\left(\frac{\alpha\,d_x+T\,g_{|x|+1}}{\sigma}\right)\\[10pt]
+                        \widehat w(xv)&=\widehat w(x)\,\widehat r_x(v)
+                        \end{aligned}
+                        \]
+                    </div>
                 </div>
-                <div class="column">
+                <div class="column method-col">
                     <h2 class="title is-3 has-text-centered">
                         Asynchronous Prefetching
                     </h2>
@@ -566,43 +485,18 @@
                             The draws \(u_i\) decide where verification stops and the draw \(g_{k+1}\) decides which token follows. DICE uses both to estimate the probability of each outcome and prepares drafts for the most likely ones.
                         </p>
                     </div>
+                    <div class="method-eq">
+                        \[
+                        \begin{aligned}
+                        \widehat\eta_i&=\Pr_{\rho\sim f_{q_i(x_i)}}\!\big(\rho\ge u_i\big)\\[10pt]
+                        \widehat\pi(k,v)&=\widehat P(k)\,\widehat r_k(v)
+                        \end{aligned}
+                        \]
+                    </div>
                 </div>
             </div>
         </div>
     </section>
-
-    <!-- Method panels with the two scores -->
-    <div class="method-panels-container">
-        <div class="method-panel sd">
-            <div class="method-title sd">Node Score</div>
-
-            <div class="method-box">
-                <div class="method-label">Combine the draft logits<br>with the known Gumbel draw</div>
-                <div class="method-formula">
-                    $$\widehat r_x(v)=\operatorname{softmax}_v\!\left(\frac{\alpha\,d_x+T\,g_{|x|+1}}{\sigma}\right)$$
-                </div>
-                <div class="method-subtext">
-                    path score: $\widehat w(xv)=\widehat w(x)\,\widehat r_x(v)$
-                </div>
-                <div class="method-insight sd">The tree grows toward the tokens the target will sample</div>
-            </div>
-        </div>
-
-        <div class="method-panel fm">
-            <div class="method-title fm">Outcome Estimate</div>
-
-            <div class="method-box">
-                <div class="method-label">Estimate each acceptance<br>given the known uniform draw</div>
-                <div class="method-formula">
-                    $$\widehat\eta_i=\Pr_{\rho\sim f_{q_i(x_i)}}\!\big(\rho\ge u_i\big)$$
-                </div>
-                <div class="method-subtext">
-                    outcome probability: $\widehat\pi(k,v)=\widehat P(k)\,\widehat r_k(v)$
-                </div>
-                <div class="method-insight fm">The cache holds the drafts the next round will use</div>
-            </div>
-        </div>
-    </div>
 
     <div style="padding: 20px;"></div>
 
@@ -944,6 +838,42 @@
 
     <div style="padding: 20px;"></div>
 
+    <!-- Broader applications -->
+    <section class="section" id="broader">
+        <div class="container is-max-widescreen">
+            <div class="columns is-centered has-text-centered">
+                <div class="column">
+                    <h2 class="title is-3">
+                        Broader Applications
+                    </h2>
+                    <div class="content has-text-justified">
+                        <p class="equation-text">
+                            The idea of DICE is not limited to draft-tree construction and asynchronous prefetching. Whenever a speculative decoding system has a sequential dependency on the outcome of sampling, knowing the draws in advance can in principle improve its efficiency. We extend DICE to parallel draft trees and to Jacobi drafting with prefetching. In each case, without retraining the released drafter, DICE improves end-to-end throughput, by up to 9% for parallel draft trees and up to 33% for Jacobi drafting.
+                        </p>
+                        <ul>
+                            <li><strong>Parallel draft trees.</strong> DARTree and DominoTree draft a block of tokens in one pass of a block drafter and build a tree from the per-position distributions. DICE adds the known draws to these per-position scores before the tree is built, which leaves the drafter and its kernels untouched. On Qwen3-4B and Qwen3-8B, DICE raises throughput by 3.7&ndash;7.3% for DARTree and by 5.0&ndash;9.4% for DominoTree over the released systems.</li>
+                            <li><strong>Jacobi drafting with prefetching.</strong> JetSpec++ refines a drafted block with Jacobi passes and prepares the next block for its most likely verification outcomes. DICE replaces each argmax and each outcome estimate in JetSpec++ with its draw-aware counterpart. In the released serving engine, DICE raises the throughput of Qwen3-8B by 8.1&ndash;33.4% across seven benchmarks.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding: 10px;"></div>
+
+            <div class="figure-wrapper">
+                <img src="./static/images/broader.png"
+                    alt="Throughput of DARTree, DominoTree and JetSpec++ with and without DICE"
+                    draggable="false" />
+            </div>
+
+            <p class="figure-caption">
+                <strong>Figure:</strong> (a) Throughput of the released DARTree (64 nodes) and DominoTree (32 nodes for Qwen3-4B and 128 for Qwen3-8B) with and without DICE, at \(T=1\). (b) Throughput of the released JetSpec++ serving engine with and without DICE, Qwen3-8B at \(T=1\).
+            </p>
+        </div>
+    </section>
+
+    <div style="padding: 20px;"></div>
+
     <!-- BibTeX -->
     <section class="section" id="bibtex">
         <div class="container is-max-widescreen">
@@ -968,10 +898,6 @@
             <div class="content has-text-centered">
                 <a class="icon-link" href="https://arxiv.org/abs/2611.27891" target="_blank">
                     <i class="ai ai-arxiv"></i>
-                </a>
-                &nbsp;
-                <a class="icon-link" href="https://github.com/Zanette-Labs/DICE" target="_blank">
-                    <i class="fab fa-github"></i>
                 </a>
             </div>
             <div class="columns is-centered">
