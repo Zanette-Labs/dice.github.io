@@ -477,7 +477,7 @@
                             where \(q\) and \(p\) are the draft and target distributions and \(u\) is drawn uniformly from \([0,1]\). The two quantities that decide this test become available at different times.
                         </p>
                         <div class="insight-box">
-                            <p>The randomness of sampling can be drawn before drafting. So why not use the known draws to guide how speculative decoding allocates its computation?</p>
+                            <p>Sampling randomness can be drawn in advance. Why not let it guide what to draft?</p>
                         </div>
                         <p class="equation-text">
                             Existing methods choose what to draft from \(q\) alone, as if \(u\) were unknown too. A small \(u\) means that almost any proposal will be accepted, so it pays to draft further ahead. A large \(u\) means that a rejection is likely, so it pays to prepare alternatives. The Gumbel draws that select the target's own tokens can be used in the same way.
