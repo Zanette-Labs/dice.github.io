@@ -19,12 +19,6 @@
         }
         main { max-width: 680px; margin: 0 auto; padding: 36px 18px 72px; }
         a { color: #111; text-underline-offset: 3px; }
-        button {
-            font: inherit; font-size: 14px; font-weight: 600; color: #111; background: #fff;
-            border: 1.5px solid #111; border-radius: 999px; padding: 4px 16px; cursor: pointer;
-        }
-        button:hover { background: #111; color: #fff; }
-        button.done { background: #111; color: #fff; }
         .tweet { display: flex; gap: 14px; padding: 22px 0; border-top: 1px solid #d9d9d9; }
         .tweet:first-of-type { border-top: none; padding-top: 0; }
         .num { flex: 0 0 38px; font-weight: 700; font-size: 15px; padding-top: 2px; }
@@ -62,8 +56,8 @@ Whether a draft token is accepted depends on two things: the target model&#x27;s
 The prediction needs a forward pass. The draw does not, so it can be sampled before drafting.
 
 Meet DICE 🧵</div>
-                <div class="media n1"><figure><video src="../static/videos/dice_teaser.mp4" poster="../static/images/dice_poster.jpg" controls muted playsinline preload="none"></video><figcaption>Teaser video (36 s) · <a href="../static/videos/dice_teaser.mp4" download>download</a></figcaption></figure></div>
-                <div class="meta"><span class="count">274 / 280</span><button type="button" data-i="0">Copy</button></div>
+                <div class="media n1"><figure><video src="../static/videos/dice_teaser.mp4" poster="../static/images/dice_poster.jpg" controls muted playsinline preload="none"></video><figcaption>Teaser video (36 s)</figcaption></figure></div>
+                <div class="meta"><span class="count">274 / 280</span></div>
             </div>
         </article>
         <article class="tweet">
@@ -75,8 +69,8 @@ p(x) is unknown until the target runs. u is not. It is only a random number.
 
 Small u: almost any proposal is accepted, so draft further ahead.
 Large u: a rejection is likely, so prepare alternatives.</div>
-                <div class="media n1"><figure><a href="../static/images/intro.png" target="_blank"><img src="../static/images/intro.png" alt="Paper Figure 1" loading="lazy"></a><figcaption>Paper Figure 1 · <a href="../static/images/intro.png" download>download</a></figcaption></figure></div>
-                <div class="meta"><span class="count">267 / 280</span><button type="button" data-i="1">Copy</button></div>
+                <div class="media n1"><figure><a href="../static/images/intro.png" target="_blank"><img src="../static/images/intro.png" alt="Paper Figure 1" loading="lazy"></a><figcaption>Paper Figure 1</figcaption></figure></div>
+                <div class="meta"><span class="count">267 / 280</span></div>
             </div>
         </article>
         <article class="tweet">
@@ -85,8 +79,8 @@ Large u: a rejection is likely, so prepare alternatives.</div>
                 <div class="text" id="t3">DICE (Draw-Informed Candidate Selection) samples the verification draws first and shares them between the drafter and the verifier.
 
 The drafter adds the target&#x27;s Gumbel draws to its own logits, so the draft tree grows toward the tokens this run will actually sample.</div>
-                <div class="media n1"><figure><a href="../static/images/overview.png" target="_blank"><img src="../static/images/overview.png" alt="Paper Figure 2" loading="lazy"></a><figcaption>Paper Figure 2 · <a href="../static/images/overview.png" download>download</a></figcaption></figure></div>
-                <div class="meta"><span class="count">267 / 280</span><button type="button" data-i="2">Copy</button></div>
+                <div class="media n1"><figure><a href="../static/images/overview.png" target="_blank"><img src="../static/images/overview.png" alt="Paper Figure 2" loading="lazy"></a><figcaption>Paper Figure 2</figcaption></figure></div>
+                <div class="meta"><span class="count">267 / 280</span></div>
             </div>
         </article>
         <article class="tweet">
@@ -98,23 +92,23 @@ Draft trees at T=1: +4.3–24.3% throughput over the original method of OPT-Tree
 
 Async prefetching (SSD): +4.0–13.7%, cache hit rate 46–68% to 70–81%.</div>
                 
-                <div class="meta"><span class="count">271 / 280</span><button type="button" data-i="3">Copy</button></div>
+                <div class="meta"><span class="count">271 / 280</span></div>
             </div>
         </article>
         <article class="tweet">
             <div class="num">5/8</div>
             <div class="body">
                 <div class="text" id="t5">The gain holds under load. From 1 to 64 concurrent requests, DICE is ahead of EAGLE-4, DFlash2, DSpark and LiLiCorr at every concurrency level.</div>
-                <div class="media n1"><figure><a href="../static/images/concurrency.png" target="_blank"><img src="../static/images/concurrency.png" alt="Concurrency figure" loading="lazy"></a><figcaption>Concurrency figure · <a href="../static/images/concurrency.png" download>download</a></figcaption></figure></div>
-                <div class="meta"><span class="count">143 / 280</span><button type="button" data-i="4">Copy</button></div>
+                <div class="media n1"><figure><a href="../static/images/concurrency.png" target="_blank"><img src="../static/images/concurrency.png" alt="Concurrency figure" loading="lazy"></a><figcaption>Concurrency figure</figcaption></figure></div>
+                <div class="meta"><span class="count">143 / 280</span></div>
             </div>
         </article>
         <article class="tweet">
             <div class="num">6/8</div>
             <div class="body">
                 <div class="text" id="t6">It also grows with randomness. DICE matches the baseline at T=0 and pulls further ahead as the temperature rises.</div>
-                <div class="media n1"><figure><a href="../static/images/temperature.png" target="_blank"><img src="../static/images/temperature.png" alt="Temperature figure" loading="lazy"></a><figcaption>Temperature figure · <a href="../static/images/temperature.png" download>download</a></figcaption></figure></div>
-                <div class="meta"><span class="count">113 / 280</span><button type="button" data-i="5">Copy</button></div>
+                <div class="media n1"><figure><a href="../static/images/temperature.png" target="_blank"><img src="../static/images/temperature.png" alt="Temperature figure" loading="lazy"></a><figcaption>Temperature figure</figcaption></figure></div>
+                <div class="meta"><span class="count">113 / 280</span></div>
             </div>
         </article>
         <article class="tweet">
@@ -126,7 +120,7 @@ Blog post: <a href="https://zanette-labs.github.io/dice.github.io/" target="_bla
 
 This was a really fun project with my amazing advisor Andrea Zanette (<span class="handle">@Zanette_ai</span>) at CMU. Questions and feedback are very welcome!</div>
                 
-                <div class="meta"><span class="count">228 / 280</span><button type="button" data-i="6">Copy</button></div>
+                <div class="meta"><span class="count">228 / 280</span></div>
             </div>
         </article>
         <article class="tweet">
@@ -139,21 +133,10 @@ This was a really fun project with my amazing advisor Andrea Zanette (<span clas
 
 Great to see this direction growing!</div>
                 
-                <div class="meta"><span class="count">134 / 280</span><button type="button" data-i="7">Copy</button></div>
+                <div class="meta"><span class="count">134 / 280</span></div>
             </div>
         </article>
     </main>
-
-    <script>
-        const T = ["Speculative decoding is less speculative than you think 🎲\n\nWhether a draft token is accepted depends on two things: the target model's prediction and a random draw.\n\nThe prediction needs a forward pass. The draw does not, so it can be sampled before drafting.\n\nMeet DICE 🧵", "Speculative sampling accepts a draft token x when u·q(x) ≤ p(x).\n\np(x) is unknown until the target runs. u is not. It is only a random number.\n\nSmall u: almost any proposal is accepted, so draft further ahead.\nLarge u: a rejection is likely, so prepare alternatives.", "DICE (Draw-Informed Candidate Selection) samples the verification draws first and shares them between the drafter and the verifier.\n\nThe drafter adds the target's Gumbel draws to its own logits, so the draft tree grows toward the tokens this run will actually sample.", "No retraining, and the target's output distribution is unchanged.\n\nDraft trees at T=1: +4.3–24.3% throughput over the original method of OPT-Tree, EAGLE-2/3/4 and MTP drafters, in HF, SGLang and vLLM.\n\nAsync prefetching (SSD): +4.0–13.7%, cache hit rate 46–68% to 70–81%.", "The gain holds under load. From 1 to 64 concurrent requests, DICE is ahead of EAGLE-4, DFlash2, DSpark and LiLiCorr at every concurrency level.", "It also grows with randomness. DICE matches the baseline at T=0 and pulls further ahead as the temperature rises.", "arXiv: https://arxiv.org/abs/2611.27891\nCode: https://github.com/Zanette-Labs/DICE\nBlog post: https://zanette-labs.github.io/dice.github.io/\n\nThis was a really fun project with my amazing advisor Andrea Zanette (@Zanette_ai) at CMU. Questions and feedback are very welcome!", "Concurrent work explores closely related ideas:\n\nhttps://openreview.net/forum?id=jLWQiUQcDp\nhttps://arxiv.org/abs/2612.25280\n\nGreat to see this direction growing!"];
-        function copy(text, btn, label) {
-            navigator.clipboard.writeText(text).then(() => {
-                btn.textContent = 'Copied'; btn.classList.add('done');
-                setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 1200);
-            });
-        }
-        document.querySelectorAll('.meta button').forEach(b => b.addEventListener('click', () => copy(T[+b.dataset.i], b, 'Copy')));
-    </script>
 </body>
 
 </html>
