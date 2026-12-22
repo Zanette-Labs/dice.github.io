@@ -127,42 +127,35 @@
             margin: 0 auto;
         }
 
-        /* Method: two columns (heading, text, card), the cards on one row and of one height */
+        /* Method: two cards of one height, each with its heading, text and equations */
         .method-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             column-gap: 1.5rem;
         }
 
-        .method-grid > h2.title {
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .method-grid > .content {
-            margin-bottom: 1.25rem;
-        }
-
-        .math-box {
+        .method-card {
             background: #fff;
             border: 1px solid #e5e7eb;
             border-top: 3px solid #C41230;
             border-radius: 6px;
-            padding: 1.1rem 1.5rem 0.6rem;
+            padding: 1.6rem 1.75rem 0.9rem;
             display: flex;
             flex-direction: column;
         }
 
-        .math-box h4 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: #1f2937;
+        .method-card > h2.title {
             text-align: center;
-            margin: 0 0 0.3rem;
+            font-size: 1.6rem !important;
+            margin-bottom: 1.1rem;
         }
 
-        .math-box .math-eq {
-            flex: 1;
+        .method-card > .content {
+            margin-bottom: 0.5rem;
+        }
+
+        .method-card .math-eq {
+            margin-top: auto;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -170,7 +163,7 @@
             overflow-y: hidden;
         }
 
-        .math-box .katex {
+        .method-card .katex {
             font-size: 1.1em;
         }
 
@@ -324,20 +317,14 @@
 
             .method-grid {
                 grid-template-columns: 1fr;
+                row-gap: 1.5rem;
             }
 
-            .method-grid .m-a1 { order: 1; }
-            .method-grid .m-a2 { order: 2; }
-            .method-grid .m-a3 { order: 3; margin-bottom: 2.5rem; }
-            .method-grid .m-b1 { order: 4; }
-            .method-grid .m-b2 { order: 5; }
-            .method-grid .m-b3 { order: 6; }
-
-            .math-box {
-                padding: 0.9rem 0.8rem 0.4rem;
+            .method-card {
+                padding: 1.2rem 1rem 0.5rem;
             }
 
-            .math-box .katex {
+            .method-card .katex {
                 font-size: 0.95em;
             }
 
@@ -483,7 +470,7 @@
                             <p>Sampling randomness can be drawn in advance. Why not let it guide what to draft?</p>
                         </div>
                         <p class="equation-text">
-                            Existing methods choose what to draft from \(q\) alone, as if \(u\) were unknown too. A small \(u\) means that almost any proposal will be accepted, so it pays to draft further ahead. A large \(u\) means that a rejection is likely, so it pays to prepare alternatives. The Gumbel draws that select the target's own tokens can be used in the same way.
+                            Existing methods choose what to draft from \(q\) alone, as if \(u\) were unknown too. However, a small \(u\) means that almost any proposal will be accepted, so it pays to draft further ahead. A large \(u\) means that a rejection is likely, so it pays to prepare alternatives.
                         </p>
                     </div>
                 </div>
@@ -513,32 +500,20 @@
 
     <div style="padding: 10px;"></div>
 
-    <!-- Two instantiations: heading, text and a card with the two equations for each -->
+    <!-- Two instantiations, one card each: heading, text and the two equations -->
     <section class="section-tight">
         <div class="container is-max-widescreen">
             <div class="method-grid">
-                <h2 class="title is-3 m-a1">Draft-Tree Construction</h2>
-                <h2 class="title is-3 m-b1">Asynchronous Prefetching</h2>
-
-                <div class="content has-text-justified m-a2">
-                    <p class="equation-text">
-                        A draft tree holds several candidate continuations that the target verifies in one forward pass. At each node \(x\), the target selects the token that maximizes its logit plus a Gumbel draw \(g\). DICE adds the same draw to the draft logits \(d_x\) to estimate this choice, and multiplies the estimates along each path to score every node.
-                    </p>
-                    <p class="equation-text">
-                        These scores decide which children to propose, which nodes to expand, and which \(N\) nodes to verify. The two scales \(\alpha\) and \(\sigma\) are calibrated once for each target&ndash;drafter pair.
-                    </p>
-                </div>
-                <div class="content has-text-justified m-b2">
-                    <p class="equation-text">
-                        Asynchronous prefetching prepares next-round drafts while the target is still verifying the current round. Each possible outcome, an accepted length \(k\) followed by a next token \(v\), needs its own draft, and the cache holds only a few.
-                    </p>
-                    <p class="equation-text">
-                        The draws \(u_i\) decide where verification stops and the draw \(g_{k+1}\) decides which token follows. DICE uses both to estimate the probability of each outcome and prepares drafts for the most likely ones.
-                    </p>
-                </div>
-
-                <div class="math-box m-a3">
-                    <h4>Node Score</h4>
+                <div class="method-card">
+                    <h2 class="title is-3">Draft-Tree Construction</h2>
+                    <div class="content has-text-justified">
+                        <p class="equation-text">
+                            A draft tree holds several candidate continuations that the target verifies in one forward pass. At each node \(x\), the target selects the token that maximizes its logit plus a Gumbel draw \(g\). DICE adds the same draw to the draft logits \(d_x\) to estimate this choice, and multiplies the estimates along each path to score every node.
+                        </p>
+                        <p class="equation-text">
+                            These scores decide which children to propose, which nodes to expand, and which \(N\) nodes to verify. The two scales \(\alpha\) and \(\sigma\) are calibrated once for each target&ndash;drafter pair.
+                        </p>
+                    </div>
                     <div class="math-eq">
                         \[
                         \begin{aligned}
@@ -548,8 +523,16 @@
                         \]
                     </div>
                 </div>
-                <div class="math-box m-b3">
-                    <h4>Outcome Estimate</h4>
+                <div class="method-card">
+                    <h2 class="title is-3">Asynchronous Prefetching</h2>
+                    <div class="content has-text-justified">
+                        <p class="equation-text">
+                            Asynchronous prefetching prepares next-round drafts while the target is still verifying the current round. Each possible outcome, an accepted length \(k\) followed by a next token \(v\), needs its own draft, and the cache holds only a few.
+                        </p>
+                        <p class="equation-text">
+                            The draws \(u_i\) decide where verification stops and the draw \(g_{k+1}\) decides which token follows. DICE uses both to estimate the probability of each outcome and prepares drafts for the most likely ones.
+                        </p>
+                    </div>
                     <div class="math-eq">
                         \[
                         \begin{aligned}
