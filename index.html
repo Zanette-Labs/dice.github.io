@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description"
+        content="DICE pre-samples the randomness of sampling and uses it to decide what speculative decoding should draft." />
+    <meta property="og:title" content="Speculative Decoding Is Less Speculative Than You Think" />
+    <meta property="og:description"
+        content="DICE pre-samples the randomness of sampling and uses it to decide what speculative decoding should draft." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Speculative Decoding Is Less Speculative Than You Think" />
+    <meta name="twitter:description"
+        content="DICE pre-samples the randomness of sampling and uses it to decide what speculative decoding should draft." />
+    <meta property="og:url" content="https://zanette-labs.github.io/dice.github.io/" />
+    <meta property="og:image" content="https://zanette-labs.github.io/dice.github.io/static/images/dice_poster.jpg" />
+    <meta name="twitter:image" content="https://zanette-labs.github.io/dice.github.io/static/images/dice_poster.jpg" />
+
+    <title>Speculative Decoding Is Less Speculative Than You Think</title>
+
+    <link rel="icon" type="image/svg+xml" href="./static/images/dice_logo.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.1/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}, {left: '$', right: '$', display: false}]});"></script>
+
+    <style>
+        /* Global font override to Playfair Display */
+        body, html {
+            font-family: 'Playfair Display', Georgia, serif !important;
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        p, span, div, a, li, ul, ol,
+        .title, .subtitle, .content,
+        .author-block, .author-name,
+        .publication-title, .publication-authors,
+        .has-text-justified, .has-text-centered,
+        .button, .external-link,
+        footer, .footer {
+            font-family: 'Playfair Display', Georgia, serif !important;
+        }
+
+        /* KaTeX keeps its own fonts */
+        .katex, .katex * {
+            font-family: KaTeX_Main, 'Times New Roman', serif !important;
+        }
+        .katex .mathnormal { font-family: KaTeX_Math !important; }
+        .katex .mathit { font-family: KaTeX_Main !important; font-style: italic; }
+        .katex .mathrm { font-family: KaTeX_Main !important; }
+        .katex .delimsizing.size1 { font-family: KaTeX_Size1 !important; }
+        .katex .delimsizing.size2 { font-family: KaTeX_Size2 !important; }
+        .katex .delimsizing.size3 { font-family: KaTeX_Size3 !important; }
+        .katex .delimsizing.size4 { font-family: KaTeX_Size4 !important; }
+        .katex .op-symbol.small-op { font-family: KaTeX_Size1 !important; }
+        .katex .op-symbol.large-op { font-family: KaTeX_Size2 !important; }
+        .katex .mathbb, .katex .amsrm { font-family: KaTeX_AMS !important; }
+
+        .publication-title {
+            text-wrap: balance;
+        }
+
+        /* the die logo in front of the title */
+        #main-title .title-logo {
+            height: 1.4em;
+            width: auto;
+            vertical-align: -0.37em;
+            margin-right: 0.1em;
+        }
+
+        /* logo and title share one line on a desktop-width page */
+        @media (min-width: 1002px) {
+            #main-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Author link color */
+        .author-name {
+            color: #6366f1 !important;
+        }
+
+        .author-name:hover {
+            color: #818cf8 !important;
+        }
+
+        a.publication-links {
+            text-decoration: none !important;
+            color: #4A4A4A;
+        }
+
+        /* Teaser video */
+        #teaser-wrapper video {
+            display: block;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            border-radius: 10px;
+            background: #101114;
+        }
+
+        .method-overview-text {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Method panels styling */
+        .method-panels-container {
+            display: flex;
+            gap: 20px;
+            max-width: 1152px;
+            margin-left: auto;
+            margin-right: auto;
+            align-items: stretch;
+            margin-top: 20px;
+            padding: 0 1.5rem;
+        }
+
+        .method-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .method-panel.sd {
+            border-color: #a5b4fc;
+            background: linear-gradient(135deg, #fafaff 0%, #f5f5ff 100%);
+        }
+
+        .method-panel.fm {
+            border-color: #f08c3a;
+            background: linear-gradient(135deg, #fff8f3 0%, #fef3e8 100%);
+        }
+
+        .method-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .method-title.sd { color: #4338ca; }
+        .method-title.fm { color: #c96a1f; }
+
+        .method-box {
+            background: #fff;
+            border: 1px solid #d4d4d4;
+            border-radius: 6px;
+            padding: 16px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .method-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: 0.02em;
+            line-height: 1.4;
+        }
+
+        .method-formula {
+            text-align: center;
+            margin-bottom: 10px;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .method-formula .katex {
+            font-size: 1.1em;
+        }
+
+        .method-subtext {
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .method-insight {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #6b7280;
+            background: #f3f4f6;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-top: auto;
+            letter-spacing: 0.01em;
+            line-height: 1.4;
+        }
+
+        .method-insight.sd { background: #eef2ff; color: #4338ca; }
+        .method-insight.fm { background: #fef3e8; color: #c96a1f; }
+
+        @media (max-width: 768px) {
+            .method-panels-container {
+                flex-direction: column;
+            }
+        }
+
+        /* Results table styling */
+        .results-table {
+            font-size: 0.9em;
+            width: auto;
+            margin: 0 auto;
+            white-space: nowrap;
+        }
+
+        .results-table thead th {
+            line-height: 1.3;
+            vertical-align: middle;
+            padding: 10px 18px;
+            text-align: center !important;
+        }
+
+        .results-table tbody td {
+            padding: 5px 18px;
+            vertical-align: middle;
+        }
+
+        .results-table thead th.col-left,
+        .results-table tbody td.col-left {
+            text-align: left !important;
+            padding-left: 1em;
+        }
+
+        .results-table .col-sd {
+            background-color: #eef2ff !important;
+        }
+
+        .results-table tbody tr:hover .col-sd {
+            background-color: #dde5ff !important;
+        }
+
+        .results-table thead th.col-sd {
+            background-color: #e0e7ff !important;
+        }
+
+        .results-table .col-dice {
+            font-weight: 600;
+        }
+
+        .results-table .section-header td {
+            background-color: #f9fafb !important;
+            text-align: left !important;
+            padding: 9px 1em 5px;
+        }
+
+        /* cells shown only in the phone layout */
+        .results-table .col-mobile,
+        .results-table .only-mobile {
+            display: none;
+        }
+
+        .table-note {
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        /* Figures */
+        .figure-wrapper {
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        .figure-wrapper img {
+            width: 100%;
+            max-width: 1100px;
+            height: auto;
+        }
+
+        .figure-caption {
+            font-size: 14px;
+            color: #4b5563;
+            text-align: center;
+            max-width: 900px;
+            margin: 16px auto 0;
+            line-height: 1.5;
+            padding: 0 20px;
+        }
+
+        .figure-caption strong {
+            color: #1f2937;
+        }
+
+        /* Sections without Bulma's .section keep the same side margins */
+        .section-tight {
+            padding: 0 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .has-text-justified {
+                text-align: left !important;
+            }
+
+            .equation-text {
+                max-width: 100% !important;
+            }
+
+            .results-table {
+                font-size: 0.85em;
+            }
+
+            .results-table thead th,
+            .results-table tbody td {
+                padding: 7px 8px;
+            }
+
+            .results-table thead th.col-left,
+            .results-table tbody td.col-left {
+                white-space: normal;
+                padding-left: 0.6em;
+            }
+
+            /* phones show the model pair and the two gain columns */
+            .results-table .col-aux,
+            .results-table .col-aux-row,
+            .col-aux-note {
+                display: none;
+            }
+
+            .results-table th.col-mobile,
+            .results-table td.col-mobile {
+                display: table-cell;
+            }
+
+            .results-table .only-mobile {
+                display: inline;
+            }
+
+            .method-panels-container {
+                padding: 0 0.75rem;
+            }
+
+            .method-panel {
+                padding: 14px 12px;
+            }
+
+            .method-box {
+                padding: 14px 10px;
+            }
+
+            .method-formula .katex {
+                font-size: 0.92em;
+            }
+
+            /* wide figures scroll sideways instead of shrinking */
+            .figure-wrapper img {
+                min-width: 720px;
+            }
+        }
+
+        /* BibTeX */
+        #bibtex pre {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace !important;
+            font-size: 0.8em;
+            text-align: left;
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            overflow-x: auto;
+        }
+    </style>
+
+</head>
+
+<body>
+    <section class="hero">
+        <div class="hero-body">
+            <div class="container is-max-widescreen">
+                <div class="columns is-centered">
+                    <div class="column has-text-centered">
+                        <div style="padding: 20px;"></div>
+                        <h1 class="title is-1 publication-title" style="font-size: 2.5rem;">
+                            <span id="main-title">
+                                <img class="title-logo" src="./static/images/dice_logo.svg" alt="DICE logo">Speculative Decoding Is Less Speculative Than You Think
+                            </span>
+                        </h1>
+                        <div class="is-size-5 publication-authors" style="line-height: 1.5; font-weight: 500;">
+                            <span class="author-block">
+                                <a href="https://guanning03.github.io/" target="_blank" class="author-name">Guanning Zeng</a>
+                            </span>
+                            &nbsp;&nbsp;
+                            <span class="author-block">
+                                <a href="https://azanette.com/" target="_blank" class="author-name">Andrea Zanette</a>
+                            </span>
+                        </div>
+                        <div style="padding: 0.2rem;"></div>
+                        <div class="is-size-5 publication-authors">
+                            <span class="author-block" style="color: #252525;">Carnegie Mellon University</span>
+                        </div>
+
+                        <div style="padding: 10px;"></div>
+
+                        <div class="buttons is-centered">
+                            <a class="external-link button is-medium is-ghost publication-links is-rounded"
+                                href="https://arxiv.org/abs/2611.27891" target="_blank">
+                                <span class="icon is-small">
+                                    <i class="ai ai-arxiv"></i>
+                                </span>
+                                <span>arXiv</span>
+                            </a>
+                            <a class="external-link button is-medium is-ghost publication-links is-rounded"
+                                href="https://github.com/Zanette-Labs/DICE" target="_blank">
+                                <span class="icon is-small">
+                                    <i class="fab fa-github"></i>
+                                </span>
+                                <span>code</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- pull the teaser up, as in the template -->
+    <span style="display:block; margin-top:-1.75em;"></span>
+
+    <!-- Teaser video -->
+    <section class="section" id="method-overview">
+        <div class="container is-max-widescreen">
+            <div class="columns is-centered has-text-centered">
+                <div class="column" style="border-radius: 10px; background-color: rgb(255,255,255)">
+                    <div style="padding: 10px;"></div>
+                    <div id="teaser-wrapper">
+                        <video src="./static/videos/dice_teaser.mp4" poster="./static/images/dice_poster.jpg"
+                            autoplay muted playsinline controls preload="metadata" onended="this.pause();">
+                        </video>
+                    </div>
+                    <div style="padding: 10px;"></div>
+                    <div class="method-overview-text has-text-justified">
+                        <p>
+                            Speculative decoding prepares candidate tokens before the target model produces them. Whether a candidate is used depends on two things, the target's prediction and a random draw. The prediction requires a forward pass of the target. The draw does not. <strong>DICE</strong> samples the draws first and uses them to decide which candidates to prepare.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--/ Teaser video -->
+
+    <section class="section">
+        <div class="container is-max-widescreen">
+            <!-- Abstract. -->
+            <div class="columns is-centered has-text-centered">
+                <div class="column">
+                    <h2 class="title is-3">Abstract</h2>
+                    <div class="content has-text-justified">
+                        <p>
+                            Speculative decoding accelerates language-model inference by preparing candidate continuations before the target model generates them. Its efficiency depends on how well limited drafting computation anticipates the path the target will actually follow. Anticipating this path involves two sources of uncertainty: the target model's predictions and the randomness of sampling. Yet the former requires a target-model forward pass, while the latter can be fixed before drafting. Building on this observation, we introduce <b>DICE</b> (Draw-Informed Candidate Selection), which pre-samples and synchronizes verification randomness across drafting and verification. By combining these known draws with predictions from an existing drafter, DICE allocates computation toward continuations more likely to be used in the current sampling run. This principle guides node selection throughout draft-tree construction and extends to asynchronous prefetching, where DICE predicts which next-round drafts to prepare. Without additional drafter training or changes to the target sampling distribution, DICE achieves state-of-the-art decoding throughput across diverse settings, with speedups of up to 24.3% over strong baselines.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!--/ Abstract. -->
+        </div>
+    </section>
+
+    <div style="padding: 20px;"></div>
+
+    <!-- The observation -->
+    <section class="section-tight">
+        <div class="container is-max-widescreen">
+            <div class="columns is-centered has-text-centered">
+                <div class="column">
+                    <h2 class="title is-3">
+                        What Is Known Before Drafting
+                    </h2>
+                    <div class="content has-text-justified">
+                        <p class="equation-text">
+                            Standard speculative sampling accepts a draft token \(x\) when
+                        </p>
+                        <p class="equation" style="text-align: center; margin: 20px 0;">
+                            \[
+                            u\,q(x)\;\le\;p(x),
+                            \]
+                        </p>
+                        <p class="equation-text">
+                            where \(q\) and \(p\) are the draft and target distributions and \(u\) is drawn uniformly from \([0,1]\). The two quantities that decide this test become available at different times. The target probability \(p(x)\) is <strong>unknown until the target model runs</strong>. The draw \(u\) depends on neither model and is <strong>known before drafting</strong>, as soon as it is sampled.
+                        </p>
+                        <p class="equation-text">
+                            Existing methods choose what to draft from \(q\) alone, as if \(u\) were unknown too. A small \(u\) means that almost any proposal will be accepted, so it pays to draft further ahead. A large \(u\) means that a rejection is likely, so it pays to prepare alternatives. The Gumbel draws that select the target's own tokens can be used in the same way.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="padding: 20px;"></div>
+
+    <!-- Method -->
+    <section class="section-tight">
+        <div class="container is-max-widescreen">
+            <div class="columns is-centered has-text-centered">
+                <div class="column">
+                    <h2 class="title is-3">
+                        DICE: Draw-Informed Candidate Selection
+                    </h2>
+                    <div class="content has-text-justified">
+                        <p class="equation-text">
+                            DICE pre-samples the draws used in verification and shares them between the drafter and the verifier. The drafter combines them with its own predictions to decide which continuations to prepare. The verifier uses the same draws with the target's true logits to produce the output. DICE therefore changes which continuations are computed in advance, while the generated sequence remains identical to sampling from the target alone under the same draws. No drafter is retrained.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="padding: 10px;"></div>
+
+    <!-- Two instantiations - two column layout -->
+    <section class="section-tight">
+        <div class="container is-max-widescreen">
+            <div class="columns is-centered">
+                <div class="column">
+                    <h2 class="title is-3 has-text-centered">
+                        Draft-Tree Construction
+                    </h2>
+                    <div class="content has-text-justified">
+                        <p class="equation-text">
+                            A draft tree holds several candidate continuations that the target verifies in one forward pass. At each node \(x\), the target selects the token that maximizes its logit plus a Gumbel draw \(g\). DICE adds the same draw to the draft logits \(d_x\) to estimate this choice, and multiplies the estimates along each path to score every node.
+                        </p>
+                        <p class="equation-text">
+                            These scores decide which children to propose, which nodes to expand, and which \(N\) nodes to verify. The two scales \(\alpha\) and \(\sigma\) are calibrated once for each target&ndash;drafter pair.
+                        </p>
+                    </div>
+                </div>
+                <div class="column">
+                    <h2 class="title is-3 has-text-centered">
+                        Asynchronous Prefetching
+                    </h2>
+                    <div class="content has-text-justified">
+                        <p class="equation-text">
+                            Asynchronous prefetching prepares next-round drafts while the target is still verifying the current round. Each possible outcome, an accepted length \(k\) followed by a next token \(v\), needs its own draft, and the cache holds only a few.
+                        </p>
+                        <p class="equation-text">
+                            The draws \(u_i\) decide where verification stops and the draw \(g_{k+1}\) decides which token follows. DICE uses both to estimate the probability of each outcome and prepares drafts for the most likely ones.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Method panels with the two scores -->
+    <div class="method-panels-container">
+        <div class="method-panel sd">
+            <div class="method-title sd">Node Score</div>
+
+            <div class="method-box">
+                <div class="method-label">Combine the draft logits<br>with the known Gumbel draw</div>
+                <div class="method-formula">
+                    $$\widehat r_x(v)=\operatorname{softmax}_v\!\left(\frac{\alpha\,d_x+T\,g_{|x|+1}}{\sigma}\right)$$
+                </div>
+                <div class="method-subtext">
+                    path score: $\widehat w(xv)=\widehat w(x)\,\widehat r_x(v)$
+                </div>
+                <div class="method-insight sd">The tree grows toward the tokens the target will sample</div>
+            </div>
+        </div>
+
+        <div class="method-panel fm">
+            <div class="method-title fm">Outcome Estimate</div>
+
+            <div class="method-box">
+                <div class="method-label">Estimate each acceptance<br>given the known uniform draw</div>
+                <div class="method-formula">
+                    $$\widehat\eta_i=\Pr_{\rho\sim f_{q_i(x_i)}}\!\big(\rho\ge u_i\big)$$
+                </div>
+                <div class="method-subtext">
+                    outcome probability: $\widehat\pi(k,v)=\widehat P(k)\,\widehat r_k(v)$
+                </div>
+                <div class="method-insight fm">The cache holds the drafts the next round will use</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="padding: 20px;"></div>
+
+    <!-- Results -->
+    <section class="section">
+        <div class="container is-max-widescreen">
+            <div class="columns is-centered has-text-centered">
+                <div class="column">
+                    <h2 class="title is-3">
+                        Key Results
+                    </h2>
+                    <div class="content has-text-justified">
+                        <p class="equation-text">
+                            We compare DICE with the original method of each drafter, keeping the draft weights and the inference backend unchanged. The numbers in this section are at temperature 1 on H200 GPUs, serving one request at a time.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="padding: 10px;"></div>
+
+        <div class="container is-max-widescreen">
+            <p class="figure-caption" style="margin: 0 auto 14px;">
+                <strong>Table:</strong> Throughput gain of DICE over each drafter's original tree method (Baseline) on Spec-Bench and SPEED-Bench.<span class="col-aux-note"> Baseline and DICE columns are in tokens per second. HF is Hugging Face Transformers.</span>
+            </p>
+            <div class="table-container">
+                <table class="table is-bordered is-striped is-narrow is-hoverable results-table">
+                    <thead>
+                        <tr>
+                            <th class="col-left" rowspan="2">Target / Drafter</th>
+                            <th class="col-aux" rowspan="2">Backend</th>
+                            <th class="col-aux" colspan="3">Spec-Bench</th>
+                            <th class="col-mobile col-sd">Spec-Bench</th>
+                            <th class="col-aux" colspan="3">SPEED-Bench</th>
+                            <th class="col-mobile col-sd">SPEED-Bench</th>
+                        </tr>
+                        <tr class="col-aux-row">
+                            <th>Baseline</th>
+                            <th>DICE</th>
+                            <th class="col-sd">Gain</th>
+                            <th>Baseline</th>
+                            <th>DICE</th>
+                            <th class="col-sd">Gain</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="section-header">
+                            <td class="col-aux" colspan="8"><strong>Standalone drafter (OPT-Tree)</strong></td>
+                            <td class="col-mobile" colspan="3"><strong>Standalone drafter (OPT-Tree)</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Vicuna-33B / Vicuna-7B</td>
+                            <td class="col-aux">HF</td>
+                            <td class="col-aux">25.8</td>
+                            <td class="col-aux col-dice">28.3</td>
+                            <td class="col-sd">+9.64%</td>
+                            <td class="col-aux">26.0</td>
+                            <td class="col-aux col-dice">28.9</td>
+                            <td class="col-sd">+11.46%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Qwen2-72B / Qwen2-7B</td>
+                            <td class="col-aux">HF</td>
+                            <td class="col-aux">20.3</td>
+                            <td class="col-aux col-dice">21.1</td>
+                            <td class="col-sd">+4.34%</td>
+                            <td class="col-aux">19.3</td>
+                            <td class="col-aux col-dice">20.8</td>
+                            <td class="col-sd">+8.06%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Llama-3.1-70B / Llama-3.2-1B</td>
+                            <td class="col-aux">HF</td>
+                            <td class="col-aux">26.9</td>
+                            <td class="col-aux col-dice">28.1</td>
+                            <td class="col-sd">+4.34%</td>
+                            <td class="col-aux">26.5</td>
+                            <td class="col-aux col-dice">28.5</td>
+                            <td class="col-sd">+7.67%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Llama-3.1-70B / Llama-3.1-8B</td>
+                            <td class="col-aux">HF</td>
+                            <td class="col-aux">20.3</td>
+                            <td class="col-aux col-dice">21.2</td>
+                            <td class="col-sd">+4.50%</td>
+                            <td class="col-aux">20.2</td>
+                            <td class="col-aux col-dice">21.6</td>
+                            <td class="col-sd">+7.14%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">DeepSeek-70B / DeepSeek-8B</td>
+                            <td class="col-aux">HF</td>
+                            <td class="col-aux">18.1</td>
+                            <td class="col-aux col-dice">19.8</td>
+                            <td class="col-sd">+9.45%</td>
+                            <td class="col-aux">17.6</td>
+                            <td class="col-aux col-dice">19.5</td>
+                            <td class="col-sd">+11.14%</td>
+                        </tr>
+                        <tr class="section-header">
+                            <td class="col-aux" colspan="8"><strong>EAGLE-2</strong></td>
+                            <td class="col-mobile" colspan="3"><strong>EAGLE-2</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Qwen2-7B / EAGLE-2</td>
+                            <td class="col-aux">HF</td>
+                            <td class="col-aux">99.5</td>
+                            <td class="col-aux col-dice">108.2</td>
+                            <td class="col-sd">+8.76%</td>
+                            <td class="col-aux">85.0</td>
+                            <td class="col-aux col-dice">97.7</td>
+                            <td class="col-sd">+14.94%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Qwen2-72B / EAGLE-2</td>
+                            <td class="col-aux">HF</td>
+                            <td class="col-aux">27.2</td>
+                            <td class="col-aux col-dice">29.0</td>
+                            <td class="col-sd">+6.54%</td>
+                            <td class="col-aux">24.1</td>
+                            <td class="col-aux col-dice">26.4</td>
+                            <td class="col-sd">+9.30%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Mixtral-8&times;7B / EAGLE-2</td>
+                            <td class="col-aux">HF</td>
+                            <td class="col-aux">26.7</td>
+                            <td class="col-aux col-dice">28.3</td>
+                            <td class="col-sd">+5.84%</td>
+                            <td class="col-aux">27.0</td>
+                            <td class="col-aux col-dice">28.6</td>
+                            <td class="col-sd">+5.60%</td>
+                        </tr>
+                        <tr class="section-header">
+                            <td class="col-aux" colspan="8"><strong>EAGLE-3</strong></td>
+                            <td class="col-mobile" colspan="3"><strong>EAGLE-3</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Llama-3.1-8B / EAGLE-3</td>
+                            <td class="col-aux">HF</td>
+                            <td class="col-aux">85.2</td>
+                            <td class="col-aux col-dice">98.7</td>
+                            <td class="col-sd">+15.81%</td>
+                            <td class="col-aux">50.5</td>
+                            <td class="col-aux col-dice">62.8</td>
+                            <td class="col-sd">+24.27%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Llama-3.1-70B / EAGLE-3</td>
+                            <td class="col-aux">HF</td>
+                            <td class="col-aux">36.9</td>
+                            <td class="col-aux col-dice">40.6</td>
+                            <td class="col-sd">+9.95%</td>
+                            <td class="col-aux">24.3</td>
+                            <td class="col-aux col-dice">26.9</td>
+                            <td class="col-sd">+10.55%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">DeepSeek-8B / EAGLE-3</td>
+                            <td class="col-aux">HF</td>
+                            <td class="col-aux">96.0</td>
+                            <td class="col-aux col-dice">104.4</td>
+                            <td class="col-sd">+8.74%</td>
+                            <td class="col-aux">83.8</td>
+                            <td class="col-aux col-dice">92.5</td>
+                            <td class="col-sd">+10.32%</td>
+                        </tr>
+                        <tr class="section-header">
+                            <td class="col-aux" colspan="8"><strong>Multi-token prediction (MTP)</strong></td>
+                            <td class="col-mobile" colspan="3"><strong>Multi-token prediction (MTP)</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Qwen3.8-27B / MTP</td>
+                            <td class="col-aux">SGLang</td>
+                            <td class="col-aux">329.1</td>
+                            <td class="col-aux col-dice">351.2</td>
+                            <td class="col-sd">+6.72%</td>
+                            <td class="col-aux">318.7</td>
+                            <td class="col-aux col-dice">344.6</td>
+                            <td class="col-sd">+8.15%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Qwen3.6-35B / MTP</td>
+                            <td class="col-aux">SGLang</td>
+                            <td class="col-aux">583.9</td>
+                            <td class="col-aux col-dice">629.9</td>
+                            <td class="col-sd">+7.88%</td>
+                            <td class="col-aux">562.9</td>
+                            <td class="col-aux col-dice">612.0</td>
+                            <td class="col-sd">+8.72%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">MiMo-7B / MTP</td>
+                            <td class="col-aux">SGLang</td>
+                            <td class="col-aux">404.7</td>
+                            <td class="col-aux col-dice">427.1</td>
+                            <td class="col-sd">+5.53%</td>
+                            <td class="col-aux">370.8</td>
+                            <td class="col-aux col-dice">400.4</td>
+                            <td class="col-sd">+8.00%</td>
+                        </tr>
+                        <tr class="section-header">
+                            <td class="col-aux" colspan="8"><strong>EAGLE-4</strong></td>
+                            <td class="col-mobile" colspan="3"><strong>EAGLE-4</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Qwen3.8-27B / EAGLE-4<span class="only-mobile"> (SGLang)</span></td>
+                            <td class="col-aux">SGLang</td>
+                            <td class="col-aux">412.7</td>
+                            <td class="col-aux col-dice">451.3</td>
+                            <td class="col-sd">+9.35%</td>
+                            <td class="col-aux">391.1</td>
+                            <td class="col-aux col-dice">429.3</td>
+                            <td class="col-sd">+9.78%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Qwen3.8-27B / EAGLE-4<span class="only-mobile"> (vLLM)</span></td>
+                            <td class="col-aux">vLLM</td>
+                            <td class="col-aux">439.8</td>
+                            <td class="col-aux col-dice">511.7</td>
+                            <td class="col-sd">+16.36%</td>
+                            <td class="col-aux">403.4</td>
+                            <td class="col-aux col-dice">481.6</td>
+                            <td class="col-sd">+19.37%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Nemo3.5-120B / EAGLE-4<span class="only-mobile"> (SGLang)</span></td>
+                            <td class="col-aux">SGLang</td>
+                            <td class="col-aux">370.2</td>
+                            <td class="col-aux col-dice">404.8</td>
+                            <td class="col-sd">+9.36%</td>
+                            <td class="col-aux">352.7</td>
+                            <td class="col-aux col-dice">383.5</td>
+                            <td class="col-sd">+8.73%</td>
+                        </tr>
+                        <tr>
+                            <td class="col-left">Nemo3.5-120B / EAGLE-4<span class="only-mobile"> (vLLM)</span></td>
+                            <td class="col-aux">vLLM</td>
+                            <td class="col-aux">481.3</td>
+                            <td class="col-aux col-dice">512.0</td>
+                            <td class="col-sd">+6.37%</td>
+                            <td class="col-aux">443.0</td>
+                            <td class="col-aux col-dice">485.6</td>
+                            <td class="col-sd">+9.62%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="figure-caption table-note">
+                DeepSeek-70B and DeepSeek-8B denote DeepSeek-R1-Distill-Llama-70B and -8B. Qwen3.6-35B and Nemo3.5-120B denote Qwen3.6-35B-A3B and Nemotron-3.5-120B-A12B.
+            </p>
+        </div>
+
+        <div style="padding: 10px;"></div>
+
+        <div class="container is-max-widescreen">
+            <div class="columns is-centered has-text-centered">
+                <div class="column">
+                    <div class="content has-text-justified">
+                        <p class="equation-text">
+                            <strong>Main findings:</strong>
+                        </p>
+                        <ul>
+                            <li><strong>Draft trees.</strong> DICE is faster for all 16 target&ndash;drafter pairs and every backend, by 4.3&ndash;16.4% on Spec-Bench and 5.6&ndash;24.3% on SPEED-Bench, and it accepts 13.2% more tokens per target forward pass on average. For example, Qwen3.8-27B with an EAGLE-4 drafter in SGLang rises from 413 to 451 tokens per second on Spec-Bench.</li>
+                            <li><strong>Prefetching.</strong> On four pairs with SSD, DICE raises the cache hit rate from 45.6&ndash;67.6% to 69.8&ndash;80.7%, which gives 4.0&ndash;13.7% higher throughput.</li>
+                            <li><strong>Same drafters, same outputs.</strong> Every result uses the released draft weights, and the target sampling distribution is unchanged.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="padding: 20px;"></div>
+
+    <!-- Temperature -->
+    <section class="section" id="temperature">
+        <div class="container is-max-widescreen">
+            <div class="columns is-centered has-text-centered">
+                <div class="column">
+                    <h2 class="title is-3">
+                        Gains Grow with Sampling Randomness
+                    </h2>
+                    <div class="content has-text-justified">
+                        <p class="equation-text">
+                            At temperature 0 there is no randomness to know, and DICE runs at the speed of the baseline. As the temperature rises, the target distribution becomes more diffuse, a fixed budget covers the sampled continuation less often, and the baseline slows down. DICE prepares for the draws that will actually be used, so it declines much less and its advantage widens. Top-\(p\) truncation shows the same pattern, and in prefetching DICE likewise limits the drop in cache hit rate as the temperature rises.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding: 10px;"></div>
+
+            <div class="figure-wrapper">
+                <img src="./static/images/temperature.png"
+                    alt="Throughput of EAGLE-4 and DICE across sampling temperatures and top-p values"
+                    draggable="false" />
+            </div>
+
+            <p class="figure-caption">
+                <strong>Figure:</strong> Throughput of EAGLE-4 and DICE in SGLang on Spec-Bench, (a, b) versus the temperature \(T\) and (c) versus top-\(p\) at \(T=1\).
+            </p>
+        </div>
+    </section>
+
+    <div style="padding: 20px;"></div>
+
+    <!-- Concurrency -->
+    <section class="section" id="concurrency">
+        <div class="container is-max-widescreen">
+            <div class="columns is-centered has-text-centered">
+                <div class="column">
+                    <h2 class="title is-3">
+                        Gains Hold Under Load
+                    </h2>
+                    <div class="content has-text-justified">
+                        <p class="equation-text">
+                            Serving many requests at once leaves less spare compute for speculation. DICE uses the same dynamic scheduler as EAGLE-4, which adapts the draft tree to the batch size, and it is faster than EAGLE-4 at every concurrency from 1 to 64, by 8&ndash;20% on Qwen3.8-27B in SGLang and 5&ndash;9% on Nemotron-3.5-120B in vLLM. EAGLE-4 itself trails recent strong baselines at most concurrencies, DFlash2 and DSpark on Qwen3.8-27B and LiLiCorr on Nemotron-3.5-120B. With DICE it overtakes all of them at every concurrency.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="padding: 10px;"></div>
+
+            <div class="figure-wrapper">
+                <img src="./static/images/concurrency.png"
+                    alt="Throughput of AR, DFlash2, LiLiCorr, DSpark, EAGLE-4 and DICE at concurrency 1 to 64"
+                    draggable="false" />
+            </div>
+
+            <p class="figure-caption">
+                <strong>Figure:</strong> Throughput at concurrency \(C\) on SPEED-Bench for Qwen3.8-27B in SGLang with DFlash2 and DSpark (top), and for Nemotron-3.5-120B in vLLM with LiLiCorr and DSpark (bottom), on H200 GPUs.
+            </p>
+        </div>
+    </section>
+
+    <div style="padding: 20px;"></div>
+
+    <!-- BibTeX -->
+    <section class="section" id="bibtex">
+        <div class="container is-max-widescreen">
+            <div class="columns is-centered has-text-centered">
+                <div class="column">
+                    <h2 class="title is-3">BibTeX</h2>
+                    <pre><code>@article{zeng2026dice,
+  title   = {Speculative Decoding Is Less Speculative Than You Think},
+  author  = {Zeng, Guanning and Zanette, Andrea},
+  journal = {arXiv preprint arXiv:2611.27891},
+  year    = {2026}
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="padding: 20px;"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="content has-text-centered">
+                <a class="icon-link" href="https://arxiv.org/abs/2611.27891" target="_blank">
+                    <i class="ai ai-arxiv"></i>
+                </a>
+                &nbsp;
+                <a class="icon-link" href="https://github.com/Zanette-Labs/DICE" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            <div class="columns is-centered">
+                <div class="content">
+                    <p>
+                        Page source code was adapted from
+                        <a href="https://rl-textfeedback.github.io/" target="_blank">here</a>,
+                        <a href="https://zanette-labs.github.io/MaxRL/" target="_blank">here</a>,
+                        <a href="https://nerfies.github.io" target="_blank">here</a>,
+                        and
+                        <a href="https://diffusion-classifier.github.io" target="_blank">here</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
