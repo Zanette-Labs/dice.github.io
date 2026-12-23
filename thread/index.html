@@ -7,9 +7,6 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>DICE thread draft</title>
     <link rel="icon" type="image/svg+xml" href="../static/images/dice_logo.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
         body {
@@ -17,16 +14,24 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
             font-size: 17px; line-height: 1.45;
         }
-        main { max-width: 680px; margin: 0 auto; padding: 36px 18px 72px; }
+        main { max-width: 640px; margin: 0 auto; padding: 36px 18px 72px; }
         a { color: #111; text-underline-offset: 3px; }
-        .tweet { display: flex; gap: 14px; padding: 22px 0; border-top: 1px solid #d9d9d9; }
+        .tweet { padding: 24px 0; border-top: 1px solid #d9d9d9; }
         .tweet:first-of-type { border-top: none; padding-top: 0; }
-        .num { flex: 0 0 38px; font-weight: 700; font-size: 15px; padding-top: 2px; }
-        .body { flex: 1; min-width: 0; }
         .text { white-space: pre-wrap; overflow-wrap: anywhere; }
         .text a, .handle { color: #1d6fb8; text-decoration: none; }
-        .media { display: grid; gap: 8px; margin-top: 14px; }
-        .media.n2 { grid-template-columns: 1fr 1fr; }
+        .bar { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+        .btn {
+            appearance: none; display: inline-block; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600;
+            line-height: 1; padding: 9px 16px; min-width: 104px; text-align: center; text-decoration: none;
+            color: #111; background: #fff; border: 1.5px solid #111; border-radius: 999px;
+        }
+        .btn:hover { background: #111; color: #fff; }
+        .btn:focus-visible { outline: 2px solid #1d6fb8; outline-offset: 2px; }
+        .btn.done, .btn.done:hover { background: #111; color: #fff; }
+        .note { font-size: 13px; color: #555; font-variant-numeric: tabular-nums; }
+        .note.over { color: #C00000; font-weight: 700; }
+        .media { margin-top: 16px; }
         figure { margin: 0; }
         figure img, figure video {
             display: block; width: 100%; height: auto; border: 1px solid #d9d9d9; border-radius: 12px; background: #fff;
@@ -34,137 +39,206 @@
         figure video { background: #101114; }
         @media (max-width: 520px) {
             body { font-size: 16px; }
-            .tweet { gap: 8px; }
-            .num { flex-basis: 30px; }
-            .media.n2 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body>
     <main>
-        <article class="tweet">
-            <div class="num">1/11</div>
-            <div class="body">
-                <div class="text" id="t1">Speculative decoding is less speculative than you think 🎲
+        <article class="tweet" id="p1">
+                <div class="text">𝟏/𝟏𝟏 𝐒𝐩𝐞𝐜𝐮𝐥𝐚𝐭𝐢𝐯𝐞 𝐝𝐞𝐜𝐨𝐝𝐢𝐧𝐠 𝐢𝐬 𝐥𝐞𝐬𝐬 𝐬𝐩𝐞𝐜𝐮𝐥𝐚𝐭𝐢𝐯𝐞 𝐭𝐡𝐚𝐧 𝐲𝐨𝐮 𝐭𝐡𝐢𝐧𝐤 🎲
 
-Whether a draft token is accepted depends on two things: the target model&#x27;s prediction and a random draw.
+To verify a draft token, we need the target’s prediction and a random draw.
 
-The prediction needs a forward pass. The draw does not, so it can be sampled before drafting.
+Only one needs a forward pass. Why not roll the dice before drafting?
 
-Meet DICE 🧵</div>
-                <div class="media n1"><figure><video src="../static/videos/dice_teaser.mp4?v=20261223" poster="../static/images/dice_poster.jpg" controls muted playsinline preload="none"></video></figure></div>
-            </div>
+Meet 𝐃𝐈𝐂𝐄 🧵</div>
+                <div class="bar">
+                    <button class="btn copy" type="button" data-i="0">Copy text</button>
+                    <span class="note">280 / 280</span>
+                </div>
+                <div class="media"><figure><video src="../static/videos/dice_teaser.mp4?v=20261223" poster="../static/images/dice_poster.jpg" controls muted playsinline preload="none"></video></figure></div>
+                <div class="bar">
+                    <a class="btn" href="../static/videos/dice_teaser.mp4?v=20261223" download="dice-01-teaser.mp4">Download video</a>
+                    <span class="note">dice-01-teaser.mp4</span>
+                </div>
         </article>
-        <article class="tweet">
-            <div class="num">2/11</div>
-            <div class="body">
-                <div class="text" id="t2">Speculative sampling accepts a draft token x when u·q(x) ≤ p(x).
+        <article class="tweet" id="p2">
+                <div class="text">𝟐/𝟏𝟏 Speculative sampling accepts 𝐱 if
 
-p(x) is unknown until the target runs. u is not. It is only a random number.
+𝐮 · 𝐪(𝐱) ≤ 𝐩(𝐱), with 𝐮 uniform on [0, 1].
 
-Small u: almost any proposal is accepted, so draft further ahead.
-Large u: a rejection is likely, so prepare alternatives.</div>
-                <div class="media n1"><figure><a href="../static/images/intro.png" target="_blank"><img src="../static/images/intro.png" alt="Paper Figure 1" loading="lazy"></a></figure></div>
-            </div>
+If 𝐪(𝐱) = 50%, how high must the target probability 𝐩(𝐱) be?
+
+𝐮 = 0.1 → 𝐩(𝐱) ≥ 5%. Why not draft deeper?
+𝐮 = 0.9 → 𝐩(𝐱) ≥ 45%. Why not draft wider?</div>
+                <div class="bar">
+                    <button class="btn copy" type="button" data-i="1">Copy text</button>
+                    <span class="note">256 / 280</span>
+                </div>
+                <div class="media"><figure><a href="../static/images/intro.png" target="_blank"><img src="../static/images/intro.png" alt="Paper Figure 1" loading="lazy"></a></figure></div>
+                <div class="bar">
+                    <a class="btn" href="../static/images/intro.png" download="dice-02-figure1.png">Download image</a>
+                    <span class="note">dice-02-figure1.png</span>
+                </div>
         </article>
-        <article class="tweet">
-            <div class="num">3/11</div>
-            <div class="body">
-                <div class="text" id="t3">DICE (Draw-Informed Candidate Selection) samples the verification draws first and shares them between the drafter and the verifier.
+        <article class="tweet" id="p3">
+                <div class="text">𝟑/𝟏𝟏 𝐃𝐈𝐂𝐄 (Draw-Informed Candidate Selection) lets the drafter see the verifier’s random draws in advance.
 
-No retraining, and the target&#x27;s output distribution is unchanged.</div>
-                
-            </div>
+The drafter combines these draws with its own predictions to decide where to spend its limited drafting budget.
+
+No retraining. Same target distribution.</div>
+                <div class="bar">
+                    <button class="btn copy" type="button" data-i="2">Copy text</button>
+                    <span class="note">268 / 280</span>
+                </div>
         </article>
-        <article class="tweet">
-            <div class="num">4/11</div>
-            <div class="body">
-                <div class="text" id="t4">Which branches should we grow this round?
+        <article class="tweet" id="p4">
+                <div class="text">𝟒/𝟏𝟏 🌳 Which branches should we grow this round?
 
-DICE combines draft logits with the target&#x27;s Gumbel draws to prioritize the paths the target is most likely to follow.
+The drafter favors “dog” over “cat.” But when DICE combines the draft logits with the target’s Gumbel draws, “cat” takes the lead.
 
-More tokens accepted per forward pass.
-
-Up to 24.3% higher throughput.</div>
-                <div class="media n1"><figure><a href="../static/images/overview.png" target="_blank"><img src="../static/images/overview.png" alt="Paper Figure 2" loading="lazy"></a></figure></div>
-            </div>
+In this example, the same 6-node budget gives us 3 accepted tokens instead of 1.</div>
+                <div class="bar">
+                    <button class="btn copy" type="button" data-i="3">Copy text</button>
+                    <span class="note">266 / 280</span>
+                </div>
+                <div class="media"><figure><a href="../static/images/overview.png" target="_blank"><img src="../static/images/overview.png" alt="Paper Figure 2" loading="lazy"></a></figure></div>
+                <div class="bar">
+                    <a class="btn" href="../static/images/overview.png" download="dice-04-figure2.png">Download image</a>
+                    <span class="note">dice-04-figure2.png</span>
+                </div>
         </article>
-        <article class="tweet">
-            <div class="num">5/11</div>
-            <div class="body">
-                <div class="text" id="t5">MTP, EAGLE-2/3/4, or standalone small models?
+        <article class="tweet" id="p5">
+                <div class="text">𝟓/𝟏𝟏 How well does this work across drafters?
 
-DICE improves acceptance length across all 18 configurations, boosting throughput by 4.3–24.3%.</div>
-                <div class="media n1"><figure><a href="../static/images/gains.png" target="_blank"><img src="../static/images/gains.png" alt="Throughput gains" loading="lazy"></a></figure></div>
-            </div>
+We tested MTP, EAGLE-2/3/4, and standalone small models.
+
+With DICE, we observed longer acceptance lengths across 𝐚𝐥𝐥 𝟏𝟖 𝐜𝐨𝐧𝐟𝐢𝐠𝐮𝐫𝐚𝐭𝐢𝐨𝐧𝐬, with throughput gains ranging from 𝟒.𝟑% to 𝟐𝟒.𝟑%.</div>
+                <div class="bar">
+                    <button class="btn copy" type="button" data-i="4">Copy text</button>
+                    <span class="note">260 / 280</span>
+                </div>
+                <div class="media"><figure><a href="../static/images/gains.png" target="_blank"><img src="../static/images/gains.png" alt="Throughput gains" loading="lazy"></a></figure></div>
+                <div class="bar">
+                    <a class="btn" href="../static/images/gains.png" download="dice-05-gains.png">Download image</a>
+                    <span class="note">dice-05-gains.png</span>
+                </div>
         </article>
-        <article class="tweet">
-            <div class="num">6/11</div>
-            <div class="body">
-                <div class="text" id="t6">While the target verifies this draft, what should we prepare for the next round?
+        <article class="tweet" id="p6">
+                <div class="text">𝟔/𝟏𝟏 ⚡ While the target verifies a draft, what should we prefetch for the next round?
 
 DICE uses the draws to predict how many tokens the target will accept and which token comes next.
 
-More cache hits.
-
-Up to 13.7% higher throughput over SSD.</div>
-                <div class="media n1"><figure><a href="../static/images/table2.png" target="_blank"><img src="../static/images/table2.png" alt="Paper Table 2" loading="lazy"></a></figure></div>
-            </div>
+We saw more cache hits and up to 𝟏𝟑.𝟕% higher throughput than standard SSD.</div>
+                <div class="bar">
+                    <button class="btn copy" type="button" data-i="5">Copy text</button>
+                    <span class="note">268 / 280</span>
+                </div>
+                <div class="media"><figure><a href="../static/images/table2.png" target="_blank"><img src="../static/images/table2.png" alt="Paper Table 2" loading="lazy"></a></figure></div>
+                <div class="bar">
+                    <a class="btn" href="../static/images/table2.png" download="dice-06-table2.png">Download image</a>
+                    <span class="note">dice-06-table2.png</span>
+                </div>
         </article>
-        <article class="tweet">
-            <div class="num">7/11</div>
-            <div class="body">
-                <div class="text" id="t7">Where else can we roll the dice early?
+        <article class="tweet" id="p7">
+                <div class="text">𝟕/𝟏𝟏 Does the speedup hold under load?
 
-Whenever the next step depends on a sampling outcome, knowing the draws in advance can help.
+EAGLE-4 + DICE achieved the highest throughput at all 𝟕 concurrency levels we tested, from 𝟏 to 𝟔𝟒 requests.
 
-It also speeds up:
-🌳 Parallel draft trees (DARTree, DominoTree): up to 9.4%
-⚡ Jacobi drafting (JetSpec++): up to 33.4%
+Baselines include DFlash2 and DSpark on Qwen3.8-27B, and LiLiCorr and DSpark on Nemotron-3.5-120B.</div>
+                <div class="bar">
+                    <button class="btn copy" type="button" data-i="6">Copy text</button>
+                    <span class="note">255 / 280</span>
+                </div>
+                <div class="media"><figure><a href="../static/images/concurrency.png" target="_blank"><img src="../static/images/concurrency.png" alt="Concurrency figure" loading="lazy"></a></figure></div>
+                <div class="bar">
+                    <a class="btn" href="../static/images/concurrency.png" download="dice-07-concurrency.png">Download image</a>
+                    <span class="note">dice-07-concurrency.png</span>
+                </div>
+        </article>
+        <article class="tweet" id="p8">
+                <div class="text">𝟖/𝟏𝟏 DICE’s throughput gains grow with sampling temperature. 🎲
 
-No retraining needed.</div>
-                <div class="media n1"><figure><a href="../static/images/broader.png" target="_blank"><img src="../static/images/broader.png" alt="Paper Figure 11" loading="lazy"></a></figure></div>
-            </div>
-        </article>
-        <article class="tweet">
-            <div class="num">8/11</div>
-            <div class="body">
-                <div class="text" id="t8">The gain holds under load. From 1 to 64 concurrent requests, DICE is ahead of EAGLE-4, DFlash2, DSpark and LiLiCorr at every concurrency level.</div>
-                <div class="media n1"><figure><a href="../static/images/concurrency.png" target="_blank"><img src="../static/images/concurrency.png" alt="Concurrency figure" loading="lazy"></a></figure></div>
-            </div>
-        </article>
-        <article class="tweet">
-            <div class="num">9/11</div>
-            <div class="body">
-                <div class="text" id="t9">It also grows with randomness. DICE matches the baseline at T=0 and pulls further ahead as the temperature rises.</div>
-                <div class="media n1"><figure><a href="../static/images/temperature.png" target="_blank"><img src="../static/images/temperature.png" alt="Temperature figure" loading="lazy"></a></figure></div>
-            </div>
-        </article>
-        <article class="tweet">
-            <div class="num">10/11</div>
-            <div class="body">
-                <div class="text" id="t10">arXiv: <a href="https://arxiv.org/abs/2611.27891" target="_blank" rel="noopener">https://arxiv.org/abs/2611.27891</a>
-Code: <a href="https://github.com/Zanette-Labs/DICE" target="_blank" rel="noopener">https://github.com/Zanette-Labs/DICE</a>
-Blog post: <a href="https://zanette-labs.github.io/dice.github.io/" target="_blank" rel="noopener">https://zanette-labs.github.io/dice.github.io/</a>
+At T = 0, decoding is greedy. DICE and EAGLE-4 run at the same speed.
 
-This was a really fun project with my amazing advisor Andrea Zanette (<span class="handle">@Zanette_ai</span>) at CMU. Questions and feedback are very welcome!</div>
-                
-            </div>
+As we increase the temperature, both slow down, but DICE slows down more gradually.
+
+The more randomness there is, the more knowing it helps.</div>
+                <div class="bar">
+                    <button class="btn copy" type="button" data-i="7">Copy text</button>
+                    <span class="note">280 / 280</span>
+                </div>
+                <div class="media"><figure><a href="../static/images/temperature.png" target="_blank"><img src="../static/images/temperature.png" alt="Temperature figure" loading="lazy"></a></figure></div>
+                <div class="bar">
+                    <a class="btn" href="../static/images/temperature.png" download="dice-08-temperature.png">Download image</a>
+                    <span class="note">dice-08-temperature.png</span>
+                </div>
         </article>
-        <article class="tweet">
-            <div class="num">11/11</div>
-            <div class="body">
-                <div class="text" id="t11">Concurrent work explores closely related ideas:
+        <article class="tweet" id="p9">
+                <div class="text">𝟗/𝟏𝟏 More broadly, 𝐚𝐬 𝐥𝐨𝐧𝐠 𝐚𝐬 𝐚𝐧 𝐒𝐃 𝐩𝐢𝐩𝐞𝐥𝐢𝐧𝐞 𝐡𝐚𝐬 𝐚 𝐬𝐞𝐪𝐮𝐞𝐧𝐭𝐢𝐚𝐥 𝐝𝐞𝐩𝐞𝐧𝐝𝐞𝐧𝐜𝐲 𝐨𝐧 𝐬𝐚𝐦𝐩𝐥𝐢𝐧𝐠 𝐨𝐮𝐭𝐜𝐨𝐦𝐞𝐬, 𝐤𝐧𝐨𝐰𝐢𝐧𝐠 𝐭𝐡𝐞 𝐝𝐫𝐚𝐰𝐬 𝐢𝐧 𝐚𝐝𝐯𝐚𝐧𝐜𝐞 𝐜𝐚𝐧 𝐡𝐞𝐥𝐩.
+
+🌿 Parallel draft trees
+DARTree +𝟑.𝟕–𝟕.𝟑%
+DominoTree +𝟓.𝟎–𝟗.𝟒%
+
+🔄 Jacobi drafting with prefetching
+JetSpec++ +𝟖.𝟏–𝟑𝟑.𝟒%</div>
+                <div class="bar">
+                    <button class="btn copy" type="button" data-i="8">Copy text</button>
+                    <span class="note over">364 / 280</span>
+                </div>
+                <div class="media"><figure><a href="../static/images/broader.png" target="_blank"><img src="../static/images/broader.png" alt="Paper Figure 11" loading="lazy"></a></figure></div>
+                <div class="bar">
+                    <a class="btn" href="../static/images/broader.png" download="dice-09-broader.png">Download image</a>
+                    <span class="note">dice-09-broader.png</span>
+                </div>
+        </article>
+        <article class="tweet" id="p10">
+                <div class="text">𝟏𝟎/𝟏𝟏 If you found our work interesting, also check out these recent papers!
 
 <a href="https://openreview.net/forum?id=jLWQiUQcDp" target="_blank" rel="noopener">https://openreview.net/forum?id=jLWQiUQcDp</a>
 <a href="https://arxiv.org/abs/2612.25280" target="_blank" rel="noopener">https://arxiv.org/abs/2612.25280</a>
 
-Great to see this direction growing!</div>
-                
-            </div>
+Glad to see growing interest in this direction!</div>
+                <div class="bar">
+                    <button class="btn copy" type="button" data-i="9">Copy text</button>
+                    <span class="note">178 / 280</span>
+                </div>
+        </article>
+        <article class="tweet" id="p11">
+                <div class="text">𝟏𝟏/𝟏𝟏 I had so much fun working on DICE with my amazing advisor Andrea Zanette (<span class="handle">@Zanette_ai</span>) at CMU!
+
+📄 Paper <a href="https://arxiv.org/abs/2611.27891" target="_blank" rel="noopener">https://arxiv.org/abs/2611.27891</a>
+💻 Code <a href="https://github.com/Zanette-Labs/DICE" target="_blank" rel="noopener">https://github.com/Zanette-Labs/DICE</a>
+📝 Blog <a href="https://zanette-labs.github.io/dice.github.io/" target="_blank" rel="noopener">https://zanette-labs.github.io/dice.github.io/</a>
+
+Questions and feedback are very welcome!</div>
+                <div class="bar">
+                    <button class="btn copy" type="button" data-i="10">Copy text</button>
+                    <span class="note">244 / 280</span>
+                </div>
         </article>
     </main>
+    <script>
+        const POSTS = ["𝟏/𝟏𝟏 𝐒𝐩𝐞𝐜𝐮𝐥𝐚𝐭𝐢𝐯𝐞 𝐝𝐞𝐜𝐨𝐝𝐢𝐧𝐠 𝐢𝐬 𝐥𝐞𝐬𝐬 𝐬𝐩𝐞𝐜𝐮𝐥𝐚𝐭𝐢𝐯𝐞 𝐭𝐡𝐚𝐧 𝐲𝐨𝐮 𝐭𝐡𝐢𝐧𝐤 🎲\n\nTo verify a draft token, we need the target’s prediction and a random draw.\n\nOnly one needs a forward pass. Why not roll the dice before drafting?\n\nMeet 𝐃𝐈𝐂𝐄 🧵", "𝟐/𝟏𝟏 Speculative sampling accepts 𝐱 if\n\n𝐮 · 𝐪(𝐱) ≤ 𝐩(𝐱), with 𝐮 uniform on [0, 1].\n\nIf 𝐪(𝐱) = 50%, how high must the target probability 𝐩(𝐱) be?\n\n𝐮 = 0.1 → 𝐩(𝐱) ≥ 5%. Why not draft deeper?\n𝐮 = 0.9 → 𝐩(𝐱) ≥ 45%. Why not draft wider?", "𝟑/𝟏𝟏 𝐃𝐈𝐂𝐄 (Draw-Informed Candidate Selection) lets the drafter see the verifier’s random draws in advance.\n\nThe drafter combines these draws with its own predictions to decide where to spend its limited drafting budget.\n\nNo retraining. Same target distribution.", "𝟒/𝟏𝟏 🌳 Which branches should we grow this round?\n\nThe drafter favors “dog” over “cat.” But when DICE combines the draft logits with the target’s Gumbel draws, “cat” takes the lead.\n\nIn this example, the same 6-node budget gives us 3 accepted tokens instead of 1.", "𝟓/𝟏𝟏 How well does this work across drafters?\n\nWe tested MTP, EAGLE-2/3/4, and standalone small models.\n\nWith DICE, we observed longer acceptance lengths across 𝐚𝐥𝐥 𝟏𝟖 𝐜𝐨𝐧𝐟𝐢𝐠𝐮𝐫𝐚𝐭𝐢𝐨𝐧𝐬, with throughput gains ranging from 𝟒.𝟑% to 𝟐𝟒.𝟑%.", "𝟔/𝟏𝟏 ⚡ While the target verifies a draft, what should we prefetch for the next round?\n\nDICE uses the draws to predict how many tokens the target will accept and which token comes next.\n\nWe saw more cache hits and up to 𝟏𝟑.𝟕% higher throughput than standard SSD.", "𝟕/𝟏𝟏 Does the speedup hold under load?\n\nEAGLE-4 + DICE achieved the highest throughput at all 𝟕 concurrency levels we tested, from 𝟏 to 𝟔𝟒 requests.\n\nBaselines include DFlash2 and DSpark on Qwen3.8-27B, and LiLiCorr and DSpark on Nemotron-3.5-120B.", "𝟖/𝟏𝟏 DICE’s throughput gains grow with sampling temperature. 🎲\n\nAt T = 0, decoding is greedy. DICE and EAGLE-4 run at the same speed.\n\nAs we increase the temperature, both slow down, but DICE slows down more gradually.\n\nThe more randomness there is, the more knowing it helps.", "𝟗/𝟏𝟏 More broadly, 𝐚𝐬 𝐥𝐨𝐧𝐠 𝐚𝐬 𝐚𝐧 𝐒𝐃 𝐩𝐢𝐩𝐞𝐥𝐢𝐧𝐞 𝐡𝐚𝐬 𝐚 𝐬𝐞𝐪𝐮𝐞𝐧𝐭𝐢𝐚𝐥 𝐝𝐞𝐩𝐞𝐧𝐝𝐞𝐧𝐜𝐲 𝐨𝐧 𝐬𝐚𝐦𝐩𝐥𝐢𝐧𝐠 𝐨𝐮𝐭𝐜𝐨𝐦𝐞𝐬, 𝐤𝐧𝐨𝐰𝐢𝐧𝐠 𝐭𝐡𝐞 𝐝𝐫𝐚𝐰𝐬 𝐢𝐧 𝐚𝐝𝐯𝐚𝐧𝐜𝐞 𝐜𝐚𝐧 𝐡𝐞𝐥𝐩.\n\n🌿 Parallel draft trees\nDARTree +𝟑.𝟕–𝟕.𝟑%\nDominoTree +𝟓.𝟎–𝟗.𝟒%\n\n🔄 Jacobi drafting with prefetching\nJetSpec++ +𝟖.𝟏–𝟑𝟑.𝟒%", "𝟏𝟎/𝟏𝟏 If you found our work interesting, also check out these recent papers!\n\nhttps://openreview.net/forum?id=jLWQiUQcDp\nhttps://arxiv.org/abs/2612.25280\n\nGlad to see growing interest in this direction!", "𝟏𝟏/𝟏𝟏 I had so much fun working on DICE with my amazing advisor Andrea Zanette (@Zanette_ai) at CMU!\n\n📄 Paper https://arxiv.org/abs/2611.27891\n💻 Code https://github.com/Zanette-Labs/DICE\n📝 Blog https://zanette-labs.github.io/dice.github.io/\n\nQuestions and feedback are very welcome!"];
+        async function copyText(t) {
+            try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+            const ta = document.createElement('textarea');
+            ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+            ta.remove(); return ok;
+        }
+        document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+            const ok = await copyText(POSTS[+b.dataset.i]);
+            b.textContent = ok ? 'Copied' : 'Copy failed';
+            b.classList.toggle('done', ok);
+        }));
+        document.querySelectorAll('a[download]').forEach(a => a.addEventListener('click', () => {
+            a.textContent = 'Downloaded'; a.classList.add('done');
+        }));
+    </script>
 </body>
 
 </html>
