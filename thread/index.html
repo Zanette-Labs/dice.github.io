@@ -44,7 +44,7 @@
 <body>
     <main>
         <article class="tweet">
-            <div class="num">1/8</div>
+            <div class="num">1/11</div>
             <div class="body">
                 <div class="text" id="t1">Speculative decoding is less speculative than you think 🎲
 
@@ -53,11 +53,11 @@ Whether a draft token is accepted depends on two things: the target model&#x27;s
 The prediction needs a forward pass. The draw does not, so it can be sampled before drafting.
 
 Meet DICE 🧵</div>
-                <div class="media n1"><figure><video src="../static/videos/dice_teaser.mp4" poster="../static/images/dice_poster.jpg" controls muted playsinline preload="none"></video></figure></div>
+                <div class="media n1"><figure><video src="../static/videos/dice_teaser.mp4?v=20261223" poster="../static/images/dice_poster.jpg" controls muted playsinline preload="none"></video></figure></div>
             </div>
         </article>
         <article class="tweet">
-            <div class="num">2/8</div>
+            <div class="num">2/11</div>
             <div class="body">
                 <div class="text" id="t2">Speculative sampling accepts a draft token x when u·q(x) ≤ p(x).
 
@@ -69,43 +69,82 @@ Large u: a rejection is likely, so prepare alternatives.</div>
             </div>
         </article>
         <article class="tweet">
-            <div class="num">3/8</div>
+            <div class="num">3/11</div>
             <div class="body">
                 <div class="text" id="t3">DICE (Draw-Informed Candidate Selection) samples the verification draws first and shares them between the drafter and the verifier.
 
-The drafter adds the target&#x27;s Gumbel draws to its own logits, so the draft tree grows toward the tokens this run will actually sample.</div>
+No retraining, and the target&#x27;s output distribution is unchanged.</div>
+                
+            </div>
+        </article>
+        <article class="tweet">
+            <div class="num">4/11</div>
+            <div class="body">
+                <div class="text" id="t4">Which branches should we grow this round?
+
+DICE combines draft logits with the target&#x27;s Gumbel draws to prioritize the paths the target is most likely to follow.
+
+More tokens accepted per forward pass.
+
+Up to 24.3% higher throughput.</div>
                 <div class="media n1"><figure><a href="../static/images/overview.png" target="_blank"><img src="../static/images/overview.png" alt="Paper Figure 2" loading="lazy"></a></figure></div>
             </div>
         </article>
         <article class="tweet">
-            <div class="num">4/8</div>
+            <div class="num">5/11</div>
             <div class="body">
-                <div class="text" id="t4">No retraining, and the target&#x27;s output distribution is unchanged.
+                <div class="text" id="t5">MTP, EAGLE-2/3/4, or standalone small models?
 
-Draft trees at T=1: +4.3–24.3% throughput over the original method of OPT-Tree, EAGLE-2/3/4 and MTP drafters, in HF, SGLang and vLLM.
-
-Async prefetching (SSD): +4.0–13.7%, cache hit rate 46–68% to 70–81%.</div>
+DICE improves acceptance length across all 18 configurations, boosting throughput by 4.3–24.3%.</div>
                 <div class="media n1"><figure><a href="../static/images/gains.png" target="_blank"><img src="../static/images/gains.png" alt="Throughput gains" loading="lazy"></a></figure></div>
             </div>
         </article>
         <article class="tweet">
-            <div class="num">5/8</div>
+            <div class="num">6/11</div>
             <div class="body">
-                <div class="text" id="t5">The gain holds under load. From 1 to 64 concurrent requests, DICE is ahead of EAGLE-4, DFlash2, DSpark and LiLiCorr at every concurrency level.</div>
+                <div class="text" id="t6">While the target verifies this draft, what should we prepare for the next round?
+
+DICE uses the draws to predict how many tokens the target will accept and which token comes next.
+
+More cache hits.
+
+Up to 13.7% higher throughput over SSD.</div>
+                
+            </div>
+        </article>
+        <article class="tweet">
+            <div class="num">7/11</div>
+            <div class="body">
+                <div class="text" id="t7">Where else can we roll the dice early?
+
+Whenever the next step depends on a sampling outcome, knowing the draws in advance can help.
+
+It also speeds up:
+🌳 Parallel draft trees (DARTree, DominoTree): up to 9.4%
+⚡ Jacobi drafting (JetSpec++): up to 33.4%
+
+No retraining needed.</div>
+                <div class="media n1"><figure><a href="../static/images/broader.png" target="_blank"><img src="../static/images/broader.png" alt="Paper Figure 11" loading="lazy"></a></figure></div>
+            </div>
+        </article>
+        <article class="tweet">
+            <div class="num">8/11</div>
+            <div class="body">
+                <div class="text" id="t8">The gain holds under load. From 1 to 64 concurrent requests, DICE is ahead of EAGLE-4, DFlash2, DSpark and LiLiCorr at every concurrency level.</div>
                 <div class="media n1"><figure><a href="../static/images/concurrency.png" target="_blank"><img src="../static/images/concurrency.png" alt="Concurrency figure" loading="lazy"></a></figure></div>
             </div>
         </article>
         <article class="tweet">
-            <div class="num">6/8</div>
+            <div class="num">9/11</div>
             <div class="body">
-                <div class="text" id="t6">It also grows with randomness. DICE matches the baseline at T=0 and pulls further ahead as the temperature rises.</div>
+                <div class="text" id="t9">It also grows with randomness. DICE matches the baseline at T=0 and pulls further ahead as the temperature rises.</div>
                 <div class="media n1"><figure><a href="../static/images/temperature.png" target="_blank"><img src="../static/images/temperature.png" alt="Temperature figure" loading="lazy"></a></figure></div>
             </div>
         </article>
         <article class="tweet">
-            <div class="num">7/8</div>
+            <div class="num">10/11</div>
             <div class="body">
-                <div class="text" id="t7">arXiv: <a href="https://arxiv.org/abs/2611.27891" target="_blank" rel="noopener">https://arxiv.org/abs/2611.27891</a>
+                <div class="text" id="t10">arXiv: <a href="https://arxiv.org/abs/2611.27891" target="_blank" rel="noopener">https://arxiv.org/abs/2611.27891</a>
 Code: <a href="https://github.com/Zanette-Labs/DICE" target="_blank" rel="noopener">https://github.com/Zanette-Labs/DICE</a>
 Blog post: <a href="https://zanette-labs.github.io/dice.github.io/" target="_blank" rel="noopener">https://zanette-labs.github.io/dice.github.io/</a>
 
@@ -114,9 +153,9 @@ This was a really fun project with my amazing advisor Andrea Zanette (<span clas
             </div>
         </article>
         <article class="tweet">
-            <div class="num">8/8</div>
+            <div class="num">11/11</div>
             <div class="body">
-                <div class="text" id="t8">Concurrent work explores closely related ideas:
+                <div class="text" id="t11">Concurrent work explores closely related ideas:
 
 <a href="https://openreview.net/forum?id=jLWQiUQcDp" target="_blank" rel="noopener">https://openreview.net/forum?id=jLWQiUQcDp</a>
 <a href="https://arxiv.org/abs/2612.25280" target="_blank" rel="noopener">https://arxiv.org/abs/2612.25280</a>
